@@ -1,0 +1,21 @@
+---
+description: React/TypeScript ön yüz kuralları (erişilebilirlik dahil)
+globs: frontend/**/*.{ts,tsx,css}
+alwaysApply: false
+---
+
+# Frontend (React + TypeScript) Kuralları
+
+- TypeScript `strict`; fonksiyonel bileşenler ve hook'lar. Bileşen başına tek sorumluluk.
+- API çağrıları tek bir istemci katmanından (`src/api/`) yapılır; bileşenlerde dağınık `fetch` yok.
+- Belirteçleri `localStorage`'a yazma; tercih: bellek + `HttpOnly` çerez (backend ile kararlaştırılana kadar bellek). Belirteç loga/URL'ye yazılmaz.
+- Kullanıcı içeriği kaçışlanarak gösterilir; `dangerouslySetInnerHTML` yasak.
+- Tüm metinler Türkçe, sade dille. Hata mesajları kullanıcıyı yönlendirir, teknik ayrıntı göstermez.
+
+## Erişilebilirlik (ER-01 … ER-07, WCAG 2.1 AA)
+- Anlamsal HTML (`button`, `nav`, `main`, `h1–h6` sırası); tıklanabilir `div` yok.
+- Her form alanının `label`'ı var; hatalar `aria-live`/`aria-describedby` ile duyurulur.
+- Klavye ile tam kullanım, görünür odak göstergesi; renk kontrastı ≥ 4,5:1.
+- Bilgi taşıyan görsellerde `alt`; süs görselleri `alt=""`.
+- 360–1920 px arası düzen bozulmaz; yazı %200 büyütülünce taşma olmaz.
+- Yeni ekran eklenince `axe`/Lighthouse taraması çalıştırılır.

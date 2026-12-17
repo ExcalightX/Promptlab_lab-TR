@@ -1,0 +1,35 @@
+---
+description: Güvenlik kuralları (OWASP, kimlik doğrulama, sırlar). Tüm kod için geçerli.
+alwaysApply: true
+---
+
+# Güvenlik Kuralları (GS-01 … GS-09)
+
+## Sırlar
+- Anahtar, parola, token, bağlantı dizesi **asla koda yazılmaz**. Ortam değişkeni kullan; örnek değerler yalnızca `.env.example`'a, sahte değerlerle yazılır.
+- `.env` dosyaları commit edilmez. Bir sır yanlışlıkla commit edilirse: sırrı hemen yenile, sonra geçmişten temizle; sadece dosyadan silmek yetmez.
+- Loglara sır, token, parola, tam e-posta veya prompt metni yazılmaz.
+
+## Kimlik doğrulama ve yetkilendirme
+- Parolalar **bcrypt** (maliyet ≥ 12) ile özetlenir; düz metin veya geri döndürülebilir şifreleme yok. Parola hash'i API yanıtına hiçbir zaman girmez.
+- Oturum JWT ile: erişim belirteci 30 dk, yenileme belirteci 7 gün. Belirteç doğrulaması imza, süre ve tür (`access`/`refresh`) kontrol eder.
+- Her uç nokta için yetki kontrolü **sunucuda** yapılır (rol bağımlılığı). Ön yüzde butonu gizlemek yetkilendirme sayılmaz.
+- Başkasının kaynağına erişim (IDOR) engellenir: kaynak sahipliği her sorguda doğrulanır. Yetkisiz erişim HTTP 403, bulunamayan kaynak 404 döner.
+- Giriş denemesi sınırı: 5 hatalı denemeden sonra hesap 15 dk kilitlenir. Hata mesajı "e-posta veya parola hatalı" gibi genel tutulur (hesap varlığı sızdırılmaz).
+
+## Girdi/çıktı
+- Tüm girdi Pydantic şemalarıyla doğrulanır (tip, uzunluk, biçim). Doğrulanmamış veri kullanma.
+- SQL: yalnızca ORM veya parametreli sorgu. Metin birleştirerek SQL yazma.
+- XSS: React'te `dangerouslySetInnerHTML` yasak (zorunluysa temizleyici + gerekçe yorumu). Kullanıcı içeriği her zaman kaçışlanarak gösterilir.
+- CSRF/CORS: izinli kaynaklar ayardan gelir; `*` kullanılmaz.
+- Dosya yükleme varsa tür, boyut ve ad doğrulanır; yüklenen dosya çalıştırılmaz.
+
+## Aktarım ve başlıklar
+- Üretimde yalnızca HTTPS (TLS ≥ 1.2). Güvenlik başlıkları (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, CSP) korunur, gevşetilmez.
+- Hata yanıtlarında yığın izi, SQL veya iç yol bilgisi dönmez; ayrıntı yalnızca sunucu logunda kalır.
+
+## Hız sınırı
+- YZ servisi çağrıları kullanıcı başına dakikada en fazla 10 istek ve günlük deneme sınırıyla korunur.
+
+## Bağımlılıklar
+- Bilinen açığı olan paket kullanılmaz (`pip-audit`, `npm audit` CI'da çalışır). Kullanılmayan bağımlılık kaldırılır.

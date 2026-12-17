@@ -1,0 +1,15 @@
+---
+description: Test yazma kuralları (pytest, Vitest, güvenlik ve KVKK testleri)
+globs: **/tests/**, **/*.test.ts, **/*.test.tsx, **/test_*.py
+alwaysApply: false
+---
+
+# Test Kuralları
+
+- Backend: `pytest` + `httpx`/`TestClient`. Frontend: Vitest + React Testing Library. Uçtan uca: Playwright (Faz 10).
+- Her uç nokta için en az: başarılı durum, doğrulama hatası (422), yetkisiz (401/403) durumu.
+- **Zorunlu güvenlik testleri:** yetkisiz erişimde %100 HTTP 403 (GS-04); parola hash'inin yanıtta olmaması; hız sınırı; hatalı girişte genel hata mesajı.
+- **Zorunlu KVKK testleri:** kişisel veri maskeleme kalıpları (T.C. kimlik, telefon, e-posta, IBAN); hesap silme/anonimleştirme; eğitmen raporlarında kişisel veri olmaması.
+- Testler bağımsız ve tekrarlanabilir olmalı; gerçek dış servise (YZ API) bağlanmaz, sahte istemci kullanılır.
+- Test verisi uydurmadır; gerçek kişi verisi yok.
+- Hata düzeltirken önce hatayı yakalayan testi yaz.

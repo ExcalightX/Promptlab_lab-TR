@@ -1,0 +1,13 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F: temel hatalar, I: import sırası, B: olası hatalar, S: güvenlik (bandit), UP: modern Python
+select = ["E", "F", "I", "B", "S", "UP", "N"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]  # testlerde assert ve sahte test değerleri serbest
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

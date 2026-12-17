@@ -1,0 +1,29 @@
+---
+description: Git, commit, PR, kod kalitesi ve dokümantasyon standartları
+alwaysApply: true
+---
+
+# Profesyonel İş Akışı
+
+## Git
+- `main` korumalıdır; doğrudan push yok. Her iş kendi dalında: `feat/<kisa-ad>`, `fix/<kisa-ad>`, `docs/<kisa-ad>`, `chore/<kisa-ad>`.
+- Her üye **kendi GitHub hesabıyla** commit atar; başkası adına commit atılmaz.
+- Commit mesajı (Conventional Commits): `feat: kayıt ucu eklendi`, `fix: ...`, `docs: ...`, `test: ...`, `chore: ...`. Küçük, tek amaçlı commit'ler.
+- Pull Request: şablonu doldur, en az bir ekip üyesi inceler, CI yeşil olmadan birleştirme.
+- Commit'e girmeyecekler: `.env`, `node_modules`, `.venv`, büyük ikili dosyalar, kişisel veri, gizli anahtar.
+- Geçmişi yeniden yazma (`push --force`) paylaşılan dallarda yasak.
+
+## Kod kalitesi
+- Okunabilirlik önce: açık isimler, kısa fonksiyonlar, tek sorumluluk. Ölü kod ve yorum satırına alınmış kod bırakma.
+- Python: tip ipuçları zorunlu, `ruff` (lint+format) temiz. TypeScript: `strict`, `any` yasak (gerekçesiz).
+- Hata yönetimi açık: yutulan `except:`/boş `catch` yok. Kullanıcıya Türkçe, anlaşılır; sunucu loguna teknik ayrıntı.
+- Sihirli sayı/metin yerine ayar veya sabit kullan.
+- Her yeni davranış için test yaz (bkz. test kuralı). Test yazılmadan "bitti" deme.
+
+## Dokümantasyon
+- Yeni uç nokta/ayar/ortam değişkeni eklenince `README`, `.env.example` ve ilgili belge güncellenir.
+- Mimari kararlar `docs/` altında kısa kayıt olarak tutulur.
+- `docs/PLAN.md` her görev sonunda güncellenir.
+
+## Tamamlama kontrol listesi (her görev sonunda)
+1. Testler geçiyor mu? 2. Lint/tip kontrolü temiz mi? 3. Güvenlik ve KVKK kuralları ihlal edilmedi mi? 4. Sır/kişisel veri commit'te var mı? 5. Belge ve PLAN güncel mi?

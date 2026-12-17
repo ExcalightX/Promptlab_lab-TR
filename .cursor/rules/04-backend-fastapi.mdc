@@ -1,0 +1,18 @@
+---
+description: FastAPI arka yüz kodlama kuralları
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# Backend (FastAPI) Kuralları
+
+- Python 3.12, FastAPI, SQLAlchemy 2.x, Alembic, Pydantic v2.
+- Katmanlar: `api/` (yönlendirme, yalnızca istek/yanıt) → `services/` (iş mantığı) → `models/` (ORM) ; `schemas/` Pydantic. Yönlendirici içinde iş mantığı yazma.
+- Uç noktalar `/api/v1/...` altında; REST, çoğul isimler, doğru HTTP durum kodları (201 oluşturma, 204 silme, 401/403/404/422).
+- Yanıt şemaları ayrı tanımlanır; ORM modeli doğrudan döndürülmez (hash, iç alan sızar).
+- Bağımlılık enjeksiyonu: veritabanı oturumu ve mevcut kullanıcı `Depends` ile. Rol kontrolü için `require_role(...)` bağımlılığı.
+- Veritabanı değişikliği **yalnızca Alembic migration** ile; elle tablo oluşturma yok. Tablo/sütun adları rapordaki (Bölüm 11) gibi.
+- Zaman damgaları UTC saklanır.
+- Dış servis çağrılarında zaman aşımı + sınırlı yeniden deneme; hata yutulmaz.
+- Ayarlar `app/core/config.py` üzerinden okunur; kodda `os.environ` dağınık kullanılmaz.
+- Senkron/asenkron karıştırma: bloklayıcı işi `async def` içinde çağırma.

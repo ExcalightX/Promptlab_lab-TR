@@ -1,0 +1,15 @@
+---
+description: PostgreSQL şeması ve migration kuralları
+globs: backend/**/models/**/*.py, backend/**/migrations/**/*.py, backend/alembic/**/*.py
+alwaysApply: false
+---
+
+# Veritabanı Kuralları
+
+- Şema raporun Bölüm 11'indeki tablolara uyar (3NF): `roller`, `kullanicilar`, `moduller`, `dersler`, `alistirmalar`, `denemeler`, `ilerlemeler`, `kategoriler`, `promptlar`, `degerlendirmeler`, `rozetler`, `kullanici_rozetleri`. Sapma gerekiyorsa önce `docs/`'a gerekçe yaz.
+- Adlar ASCII Türkçe, `snake_case`; birincil anahtar `<tablo_tekil>_id`.
+- Silme davranışları rapordaki ilişki tablosuna göre (CASCADE / RESTRICT / SET NULL).
+- Sık sorgulanan sütunlara indeks; sorgu hedefi 10.000 kayıtta ≤ 100 ms.
+- Migration geri alınabilir (`downgrade`) yazılır; üretim verisini bozan migration yok.
+- Parola yalnızca `sifre_hash` olarak saklanır. Kişisel veri sütunları minimum tutulur (KVKK kuralı).
+- Test/seed verisi sahte olmalıdır.

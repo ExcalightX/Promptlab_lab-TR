@@ -49,12 +49,51 @@ Ders: Proje Çalışmaları (PRJ300) · Öğretim Elemanı: Esin Oruç · Aralı
 
 ```
 promptlab_TR/
-├── backend/     # FastAPI uygulaması (geliştirme sürecinde eklenecek)
-├── frontend/    # React uygulaması (geliştirme sürecinde eklenecek)
-├── docs/        # Proje raporu ve Gantt şeması
-├── .gitignore
+├── backend/        # FastAPI uygulaması
+├── frontend/       # React + TypeScript uygulaması
+├── docs/           # Proje raporu, Gantt şeması, faz planı (PLAN.md)
+├── .cursor/rules/  # Cursor kuralları (güvenlik, KVKK, iş akışı)
+├── .github/        # CI ve PR şablonu
+├── docker-compose.yml
+├── .env.example
+├── AGENTS.md
+├── SECURITY.md
 └── README.md
 ```
+
+## Geliştirme Ortamı
+
+Gereksinimler: Python 3.12+, Node.js 22+, Docker (isteğe bağlı, veritabanı için).
+
+```bash
+# 1) Ortam değişkenleri (.env dosyası commit edilmez)
+cp .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(48))"   # çıktıyı SECRET_KEY olarak .env'e yazın
+
+# 2) Backend
+cd backend
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+pytest -q && ruff check . && ruff format --check .
+uvicorn app.main:get_app --factory --reload             # http://localhost:8000/docs
+
+# 3) Frontend (ayrı terminal)
+cd frontend
+npm install
+npm run dev                                             # http://localhost:5173
+npm run typecheck && npm test
+
+# 4) Veritabanı (isteğe bağlı) — .env içindeki POSTGRES_* değerlerini doldurun
+docker compose up -d db
+```
+
+Commit öncesi kontroller için: `pip install pre-commit && pre-commit install`.
+
+## Kurallar ve Plan
+
+- Faz planı ve görev dağılımı: [`docs/PLAN.md`](docs/PLAN.md)
+- Cursor kuralları: [`.cursor/rules/`](.cursor/rules) — güvenlik, KVKK, profesyonel iş akışı, backend/frontend/test standartları
+- Güvenlik politikası: [`SECURITY.md`](SECURITY.md)
 
 ## Geliştirme Süreci
 
@@ -68,4 +107,4 @@ Proje 14 haftalık takvimde, iteratif (çevik) yaklaşımla yürütülmektedir. 
 
 ## Durum
 
-Proje geliştirme süreci başlatılmıştır (2. Aşama). Proje tamamlanmış değildir; çalışmalar düzenli olarak bu depoya aktarılmaktadır.
+Proje geliştirme süreci başlatılmıştır (2. Aşama); **Faz 1 (temel altyapı)** tamamlanmıştır. Proje tamamlanmış değildir; çalışmalar düzenli olarak bu depoya aktarılmaktadır.

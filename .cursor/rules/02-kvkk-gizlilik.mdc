@@ -1,0 +1,35 @@
+---
+description: KVKK (6698) ve kişisel veri koruma kuralları. Kullanıcı verisine dokunan her kod için geçerli.
+alwaysApply: true
+---
+
+# KVKK ve Gizlilik Kuralları
+
+Platform 6698 sayılı KVKK'ya uygun tasarlanır. Kişisel veriye dokunan her değişiklikte aşağıdakileri kontrol et.
+
+## Veri minimizasyonu
+- Toplanan veri: ad-soyad, e-posta, doğum yılı, kullanım/ilerleme kayıtları, kullanıcının yazdığı promptlar. **Bunun dışında alan ekleme.**
+- T.C. kimlik no, telefon, adres, tam doğum tarihi **istenmez ve saklanmaz**. Yeni bir kişisel veri alanı gerekiyorsa önce gerekçesini `docs/PLAN.md`'ye yaz ve onay iste.
+
+## Aydınlatma ve rıza
+- Kayıt akışında aydınlatma metni gösterilir; açık rıza gerekiyorsa **ayrı ve işaretlenmemiş** bir onay kutusuyla alınır. Rıza zamanı ve metin sürümü kaydedilir.
+- 18 yaş altı kullanıcılar için veli/vasi onayı akışı bulunur; bu kullanıcılardan ek veri toplanmaz.
+
+## İlgili kişi hakları (FR-20)
+- Kullanıcı verilerini görüntüleyebilir, düzeltebilir, **indirebilir** ve hesabını **silebilir**.
+- Hesap silinince kişisel veriler 30 gün içinde silinir veya anonimleştirilir. Paylaşılan promptlar anonimleşir (`kullanici_id` → `SET NULL`, rapordaki ilişki kuralı).
+
+## Eğitmen/raporlama
+- Eğitmenlere yalnızca **anonim ve toplu** veri gösterilir; tek bir öğrenciyi tanımlayan veri dönmez (küçük gruplarda yeniden tanımlamayı önlemek için en az 5 kişilik gruplama).
+
+## YZ servisi ve yurt dışına aktarım
+- Prompt metni YZ servisine gitmeden önce **kişisel veri maskeleme** (T.C. kimlik, telefon, e-posta, IBAN kalıpları) uygulanır. Maskeleme atlanamaz; testle korunur.
+- Dış YZ servisi yurt dışındaysa kullanıcı aydınlatma metninde bilgilendirilir (KVKK m. 9).
+
+## Loglama ve geliştirme ortamı
+- Loglara kişisel veri yazılmaz; gerekirse kullanıcı kimliği (`kullanici_id`) kullan.
+- Test ve örnek verilerde **gerçek kişi verisi kullanılmaz**; sahte ve açıkça uydurma veri üret.
+- Yedeklerde kişisel veri vardır: erişim sınırlı, saklama 7 gün.
+
+## Gerçek yayın uyarısı
+- Gerçek kullanıcılara açılmadan önce hukuk danışmanlığı ve VERBİS yükümlülüğü netleşmelidir; bu karar Cursor'a değil proje ekibine aittir.

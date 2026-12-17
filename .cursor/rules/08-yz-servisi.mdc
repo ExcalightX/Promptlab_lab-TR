@@ -1,0 +1,15 @@
+---
+description: Yapay zekâ değerlendirme servisi kuralları
+globs: backend/**/services/*ai*/**, backend/**/services/*degerlendirme*, backend/**/ai/**
+alwaysApply: false
+---
+
+# YZ Değerlendirme Servisi Kuralları
+
+- Çağrı yalnızca backend'den; anahtar ortam değişkeninden. Soyutlama katmanı (`AIProvider` arayüzü) kullan: sağlayıcı değişebilmeli, testte sahte sağlayıcı verilebilmeli.
+- Gönderimden önce **kişisel veri maskeleme** zorunlu (GS-07). Maskelenmemiş metin dış servise gitmez.
+- Kullanıcı promptu, sistem yönergesinden ayrı mesajda gönderilir (prompt injection'a karşı); kullanıcı metni asla yönerge olarak yorumlanmaz.
+- Çıktı yapılandırılmış JSON olarak doğrulanır (0–100 puan + ölçüt başına gerekçe); doğrulanamazsa güvenli hata döner, tahmini puan üretilmez.
+- Zaman aşımı, sınırlı yeniden deneme, kullanıcı başına hız sınırı (dakikada 10) ve günlük deneme sınırı.
+- Kullanıcıya geri bildirimin yapay zekâ tarafından üretildiği ve hata yapabileceği belirtilir; "itiraz et" yolu bulunur.
+- Maliyet/kullanım izlenir; loga prompt metni yazılmaz.

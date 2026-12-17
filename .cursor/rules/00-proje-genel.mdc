@@ -1,0 +1,22 @@
+---
+description: promptlab_TR proje bağlamı, mimari ve genel çalışma ilkeleri
+alwaysApply: true
+---
+
+# promptlab_TR – Proje Bağlamı
+
+Türkçe yapay zekâ okuryazarlığı ve prompt eğitim platformu. Bartın MYO, Proje Çalışmaları (PRJ300). Ayrıntılı tasarım: `docs/promptlab_TR_Proje_Raporu.docx`. Faz planı: `docs/PLAN.md`.
+
+## Mimari (rapordaki karar, değiştirme)
+- Üç katman: React SPA (`frontend/`) → FastAPI REST API (`backend/`) → PostgreSQL.
+- YZ servisi çağrıları **yalnızca sunucu tarafından** yapılır; API anahtarı istemciye asla gitmez.
+- Roller: Misafir (oturumsuz), Öğrenci, Eğitmen, Yönetici. "En az yetki" ilkesi.
+- Kapsam dışı özellikler (ödeme/abonelik vb.) eklenmez; yeni istek varsa önce `docs/PLAN.md`'ye not düşülür.
+
+## Çalışma biçimi
+- Bir seferde **tek faz ve tek görev** üzerinde çalış; `docs/PLAN.md` içindeki ilgili maddeyi işaretle (`[x]`).
+- Kapsam dışına taşma. İstenmeyen refactor, bağımlılık ekleme veya dosya silme yapma.
+- Emin olmadığın bir gereksinim varsa tahmin etme; rapordaki ilgili tabloya (FR/GS/PF/ER numaraları) bak, yoksa sor.
+- Bağımlılık eklemeden önce: gerçekten gerekli mi, bakımı sürüyor mu, lisansı uygun mu kontrol et. Sürümleri sabitle.
+- Dil: kullanıcıya görünen tüm metinler **Türkçe**; kod, değişken, fonksiyon ve commit türü adları **İngilizce**; veritabanı tablo/sütun adları rapordaki gibi **Türkçe, ASCII** (ör. `kullanicilar`, `sifre_hash`).
+- Gizli bilgi, gerçek kişisel veri veya gerçek API anahtarı hiçbir dosyaya, teste ya da örneğe yazılmaz.
