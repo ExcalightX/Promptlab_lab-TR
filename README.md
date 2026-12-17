@@ -74,6 +74,7 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"   # çıktıyı SEC
 cd backend
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
+# Veritabanı testleri TEST_DATABASE_URL ister (adı _test ile biter).
 pytest -q && ruff check . && ruff format --check .
 uvicorn app.main:get_app --factory --reload             # http://localhost:8000/docs
 
@@ -83,8 +84,13 @@ npm install
 npm run dev                                             # http://localhost:5173
 npm run typecheck && npm test
 
-# 4) Veritabanı (isteğe bağlı) — .env içindeki POSTGRES_* değerlerini doldurun
+# 4) Veritabanı — .env içindeki POSTGRES_* ve DATABASE_URL değerlerini doldurun
 docker compose up -d db
+# Test veritabanı bir kez oluşturulur (adı _test ile bitmeli)
+docker compose exec db psql -U promptlab -d promptlab -tc "SELECT 1 FROM pg_database WHERE datname = 'promptlab_test'" | grep -q 1 || docker compose exec db psql -U promptlab -d promptlab -c "CREATE DATABASE promptlab_test"
+cd backend
+alembic upgrade head
+python -m app.db.seed
 ```
 
 Commit öncesi kontroller için: `pip install pre-commit && pre-commit install`.
@@ -107,4 +113,4 @@ Proje 14 haftalık takvimde, iteratif (çevik) yaklaşımla yürütülmektedir. 
 
 ## Durum
 
-Proje geliştirme süreci başlatılmıştır (2. Aşama); **Faz 1 (temel altyapı)** tamamlanmıştır. Proje tamamlanmış değildir; çalışmalar düzenli olarak bu depoya aktarılmaktadır.
+Proje geliştirme süreci başlatılmıştır (2. Aşama); **Faz 1 (temel altyapı)** ve **Faz 2 (veritabanı şeması, migration ve seed)** tamamlanmıştır. Proje tamamlanmış değildir; çalışmalar düzenli olarak bu depoya aktarılmaktadır.
