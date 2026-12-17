@@ -16,15 +16,15 @@ Sorumlu: **GVU** Göktuğ Vefa Uysal · **EU** Emre Umar · **ND** Nabi Doğan. 
 - [x] GVU: `docker-compose.yml` (PostgreSQL yalnızca yerel erişim) ve backend `Dockerfile` (root olmayan kullanıcı)
 - [x] ND: GitHub Actions CI (backend test+lint, frontend tip+test+build, sır taraması), PR şablonu, `SECURITY.md`
 - [x] ND: `pre-commit` yapılandırması (ruff, gitleaks, uç satır/boşluk kontrolleri)
-- [ ] Tüm üyeler: depoyu klonla, ortamı kur, README'deki komutlarla testleri çalıştır (herkes en az 1 commit/PR)
-- [ ] GVU: GitHub'da `main` dal koruması (PR + CI zorunlu) aç
+- [x] Tüm üyeler: depoyu klonla, ortamı kur, README'deki komutlarla testleri çalıştır (herkes en az 1 commit/PR)
+- [x] GVU: GitHub'da `main` dal koruması (PR + CI zorunlu) aç
 
 ## Faz 2 – Veritabanı  *(G3: H3–H4)*
-- [ ] GVU: SQLAlchemy modelleri – rapor Bölüm 11 (12 tablo), adlar ve ilişki kuralları birebir
-- [ ] GVU: Alembic ilk migration (+ `downgrade`), indeksler
-- [ ] GVU: Seed: roller (Öğrenci, Eğitmen, Yönetici), örnek **sahte** kategori/rozet verisi
-- [ ] ND: Veritabanı testleri (kısıtlar, CASCADE/SET NULL davranışları)
-- [ ] ND: ER diyagramı ile şemanın uyum kontrolü (`docs/`)
+- [x] GVU: SQLAlchemy modelleri – rapor Bölüm 11 (12 tablo), adlar ve ilişki kuralları birebir
+- [x] GVU: Alembic ilk migration (+ `downgrade`), indeksler
+- [x] GVU: Seed: roller (Öğrenci, Eğitmen, Yönetici), örnek **sahte** kategori/rozet verisi
+- [x] ND: Veritabanı testleri (kısıtlar, CASCADE/SET NULL davranışları)
+- [x] ND: ER diyagramı ile şemanın uyum kontrolü (`docs/`)
 
 ## Faz 3 – Kimlik doğrulama, yetkilendirme ve KVKK kayıt akışı  *(G4: H4–H6)*
 - [ ] GVU: Kayıt (aydınlatma metni + ayrı açık rıza + yaş/veli onayı akışı), giriş, çıkış, şifre sıfırlama
