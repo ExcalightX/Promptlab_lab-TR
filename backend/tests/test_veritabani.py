@@ -30,6 +30,8 @@ from app.models import (
     Prompt,
     Rol,
     Rozet,
+    SifreSifirlamaJetonu,
+    YenilemeJetonu,
 )
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
@@ -48,9 +50,12 @@ TABLES = (
     "degerlendirmeler",
     "rozetler",
     "kullanici_rozetleri",
+    "yenileme_jetonlari",
+    "sifre_sifirlama_jetonlari",
 )
 TRUNCATE_SQL = text(
     "TRUNCATE TABLE "
+    "sifre_sifirlama_jetonlari, yenileme_jetonlari, "
     "kullanici_rozetleri, degerlendirmeler, promptlar, denemeler, "
     "ilerlemeler, alistirmalar, dersler, moduller, kategoriler, "
     "rozetler, kullanicilar, roller "
@@ -76,6 +81,9 @@ EXPECTED_COLUMNS: dict[str, dict[str, tuple[bool, str, int | None]]] = {
         "toplam_puan": (True, "integer", None),
         "aktif_mi": (True, "boolean", None),
         "kayit_tarihi": (True, "timestamp without time zone", None),
+        "basarisiz_giris_sayisi": (False, "integer", None),
+        "kilit_bitis": (True, "timestamp without time zone", None),
+        "kvkk_metin_surumu": (False, "character varying", 20),
     },
     "moduller": {
         "modul_id": (False, "integer", None),
@@ -149,6 +157,21 @@ EXPECTED_COLUMNS: dict[str, dict[str, tuple[bool, str, int | None]]] = {
         "rozet_id": (False, "integer", None),
         "kazanma_tarihi": (True, "timestamp without time zone", None),
     },
+    "yenileme_jetonlari": {
+        "jeton_id": (False, "integer", None),
+        "kullanici_id": (False, "integer", None),
+        "jeton_ozeti": (False, "character varying", 64),
+        "olusturma_zamani": (False, "timestamp without time zone", None),
+        "bitis_zamani": (False, "timestamp without time zone", None),
+        "iptal_edildi_mi": (False, "boolean", None),
+    },
+    "sifre_sifirlama_jetonlari": {
+        "jeton_id": (False, "integer", None),
+        "kullanici_id": (False, "integer", None),
+        "jeton_ozeti": (False, "character varying", 64),
+        "bitis_zamani": (False, "timestamp without time zone", None),
+        "kullanildi_mi": (False, "boolean", None),
+    },
 }
 
 EXPECTED_DELETE: dict[tuple[str, str], tuple[str, str, str]] = {
@@ -165,6 +188,12 @@ EXPECTED_DELETE: dict[tuple[str, str], tuple[str, str, str]] = {
     ("degerlendirmeler", "kullanici_id"): ("kullanicilar", "kullanici_id", "CASCADE"),
     ("kullanici_rozetleri", "kullanici_id"): ("kullanicilar", "kullanici_id", "CASCADE"),
     ("kullanici_rozetleri", "rozet_id"): ("rozetler", "rozet_id", "CASCADE"),
+    ("yenileme_jetonlari", "kullanici_id"): ("kullanicilar", "kullanici_id", "CASCADE"),
+    ("sifre_sifirlama_jetonlari", "kullanici_id"): (
+        "kullanicilar",
+        "kullanici_id",
+        "CASCADE",
+    ),
 }
 
 REQUIRED_INDEXES: dict[str, set[str]] = {
@@ -177,6 +206,8 @@ REQUIRED_INDEXES: dict[str, set[str]] = {
     "promptlar": {"ix_promptlar_kullanici_id", "ix_promptlar_kategori_id", "ix_promptlar_durum"},
     "degerlendirmeler": {"ix_degerlendirmeler_kullanici_id"},
     "kullanici_rozetleri": {"ix_kullanici_rozetleri_rozet_id"},
+    "yenileme_jetonlari": {"ix_yenileme_jetonlari_kullanici_id"},
+    "sifre_sifirlama_jetonlari": {"ix_sifre_sifirlama_jetonlari_kullanici_id"},
 }
 
 
@@ -380,6 +411,7 @@ def test_checks_and_uniques(engine: Engine) -> None:
     assert "UNIQUE (ad)" in unique_text
     assert "UNIQUE (kullanici_id, ders_id)" in unique_text
     assert "UNIQUE (prompt_id, kullanici_id)" in unique_text
+    assert "UNIQUE (jeton_ozeti)" in unique_text
 
 
 def test_secondary_indexes(engine: Engine) -> None:
@@ -425,6 +457,9 @@ def test_server_defaults_are_utc(db_session: Session) -> None:
     assert kullanici.aktif_mi is True
     assert kullanici.kayit_tarihi is not None
     assert abs((kullanici.kayit_tarihi - _utc_naive()).total_seconds()) < 120
+    assert kullanici.basarisiz_giris_sayisi == 0
+    assert kullanici.kilit_bitis is None
+    assert kullanici.kvkk_metin_surumu == "v1"
 
     modul = db_session.scalars(select(Modul)).one()
     assert modul.yayinda_mi is False
@@ -703,6 +738,20 @@ def test_kullanici_delete_cascades_and_anonymizes_prompt(db_session: Session) ->
     degerlendirme_id = degerlendirme.degerlendirme_id
     prompt_id = prompt.prompt_id
     rozet_id = rozet.rozet_id
+    yenileme = YenilemeJetonu(
+        kullanici_id=user.kullanici_id,
+        jeton_ozeti="a" * 64,
+        bitis_zamani=_utc_naive(),
+    )
+    sifirlama = SifreSifirlamaJetonu(
+        kullanici_id=user.kullanici_id,
+        jeton_ozeti="b" * 64,
+        bitis_zamani=_utc_naive(),
+    )
+    db_session.add_all([yenileme, sifirlama])
+    db_session.flush()
+    yenileme_id = yenileme.jeton_id
+    sifirlama_id = sifirlama.jeton_id
     db_session.delete(user)
     db_session.flush()
     db_session.expire_all()
@@ -710,6 +759,8 @@ def test_kullanici_delete_cascades_and_anonymizes_prompt(db_session: Session) ->
     assert db_session.get(Ilerleme, ilerleme_id) is None
     assert db_session.get(Degerlendirme, degerlendirme_id) is None
     assert db_session.get(KullaniciRozeti, (user.kullanici_id, rozet_id)) is None
+    assert db_session.get(YenilemeJetonu, yenileme_id) is None
+    assert db_session.get(SifreSifirlamaJetonu, sifirlama_id) is None
     kalan = db_session.get(Prompt, prompt_id)
     assert kalan is not None
     assert kalan.kullanici_id is None
