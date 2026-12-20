@@ -1,17 +1,14 @@
 import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { Alert } from "./ui/Alert";
 
 export function ProtectedRoute({ children }: { children: ReactNode }) {
   const { status } = useAuth();
   const location = useLocation();
 
   if (status === "loading") {
-    return (
-      <p className="status-text" role="status">
-        Oturum kontrol ediliyor…
-      </p>
-    );
+    return <Alert tone="info">Oturum kontrol ediliyor…</Alert>;
   }
 
   if (status !== "authenticated") {

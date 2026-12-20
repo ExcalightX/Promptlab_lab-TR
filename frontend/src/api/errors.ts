@@ -1,5 +1,7 @@
 export const GENERIC_ERROR = "İşlem tamamlanamadı. Lütfen tekrar deneyin.";
-export const NETWORK_ERROR = "Bağlantı kurulamadı. Lütfen tekrar deneyin.";
+export const NETWORK_ERROR = "Bağlantı kurulamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.";
+export const SERVER_ERROR = "Sunucuya şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyin.";
+export const UNEXPECTED_ERROR = "Beklenmeyen bir hata oluştu. Lütfen sayfayı yenileyip tekrar deneyin.";
 export const LOGIN_FAILED = "E-posta veya şifre hatalı.";
 export const REGISTER_FAILED = "Kayıt tamamlanamadı. Bilgilerinizi kontrol edip tekrar deneyin.";
 export const VALIDATION_FAILED = "Girdiğiniz bilgiler geçersiz. Lütfen kontrol edin.";
@@ -32,7 +34,14 @@ export function messageForStatus(status: number, fallback: string): string {
     return fallback;
   }
   if (status >= 500) {
-    return GENERIC_ERROR;
+    return SERVER_ERROR;
   }
   return fallback;
+}
+
+export function userFacingMessage(error: unknown): string {
+  if (error instanceof ApiError) {
+    return error.message;
+  }
+  return GENERIC_ERROR;
 }

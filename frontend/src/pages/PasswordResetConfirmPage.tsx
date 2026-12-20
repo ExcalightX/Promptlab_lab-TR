@@ -1,14 +1,18 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { confirmPasswordReset } from "../api/auth";
-import { ApiError, GENERIC_ERROR, RESET_INVALID } from "../api/errors";
+import { RESET_INVALID, userFacingMessage } from "../api/errors";
 import { LiveError } from "../components/LiveError";
+import { Button } from "../components/ui/Button";
+import { Input } from "../components/ui/Input";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { firstError, validateResetConfirm, type FieldErrors } from "../validation/auth";
 
 export function PasswordResetConfirmPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const jeton = useMemo(() => searchParams.get("jeton")?.trim() ?? "", [searchParams]);
+  usePageTitle("Yeni şifre belirle");
 
   const [yeniSifre, setYeniSifre] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -33,7 +37,7 @@ export function PasswordResetConfirmPage() {
       await confirmPasswordReset(jeton, yeniSifre);
       navigate("/giris", { replace: true });
     } catch (error) {
-      setFormError(error instanceof ApiError ? error.message : GENERIC_ERROR);
+      setFormError(userFacingMessage(error));
     } finally {
       setSubmitting(false);
     }
@@ -41,44 +45,34 @@ export function PasswordResetConfirmPage() {
 
   return (
     <>
-      <h1>Yeni şifre belirle</h1>
+      <h1 className="text-3xl text-primary-700">Yeni şifre belirle</h1>
       <LiveError id="sifirlama-onay-hata" message={formError} />
-      <form className="form" onSubmit={(event) => void onSubmit(event)} noValidate>
-        <div className="field">
-          <label htmlFor="yeni-sifre">Yeni şifre</label>
-          <input
-            id="yeni-sifre"
-            name="yeni_sifre"
-            type="password"
-            autoComplete="new-password"
-            value={yeniSifre}
-            onChange={(event) => {
-              setYeniSifre(event.target.value);
-              setFieldErrors({});
-              setFormError(jeton ? null : RESET_INVALID);
-            }}
-            aria-invalid={Boolean(fieldErrors.yeniSifre)}
-            aria-describedby={
-              fieldErrors.yeniSifre ? "yeni-sifre-hata yeni-sifre-yardim" : "yeni-sifre-yardim"
-            }
-            required
-            minLength={10}
-          />
-          <p id="yeni-sifre-yardim" className="hint">
-            En az 10 karakter kullanın.
-          </p>
-          {fieldErrors.yeniSifre ? (
-            <p id="yeni-sifre-hata" className="field-error">
-              {fieldErrors.yeniSifre}
-            </p>
-          ) : null}
-        </div>
-        <button type="submit" className="button" disabled={submitting || !jeton}>
+      <form className="grid gap-4" onSubmit={(event) => void onSubmit(event)} noValidate>
+        <Input
+          id="yeni-sifre"
+          label="Yeni şifre"
+          name="yeni_sifre"
+          type="password"
+          autoComplete="new-password"
+          value={yeniSifre}
+          onChange={(event) => {
+            setYeniSifre(event.target.value);
+            setFieldErrors({});
+            setFormError(jeton ? null : RESET_INVALID);
+          }}
+          hint="En az 10 karakter kullanın."
+          error={fieldErrors.yeniSifre}
+          required
+          minLength={10}
+        />
+        <Button type="submit" loading={submitting} disabled={submitting || !jeton}>
           {submitting ? "Kaydediliyor…" : "Şifreyi güncelle"}
-        </button>
+        </Button>
       </form>
       <p>
-        <Link to="/giris">Giriş sayfasına dön</Link>
+        <Link className="text-primary-700 underline" to="/giris">
+          Giriş sayfasına dön
+        </Link>
       </p>
     </>
   );

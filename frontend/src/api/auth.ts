@@ -6,6 +6,7 @@ import {
   REGISTER_FAILED,
   RESET_ACCEPTED,
   RESET_INVALID,
+  SERVER_ERROR,
   SESSION_REQUIRED,
 } from "./errors";
 import { clearAccessToken, setAccessToken } from "./tokenStore";
@@ -32,7 +33,7 @@ export async function loginUser(payload: LoginPayload): Promise<void> {
     fallbackError: LOGIN_FAILED,
   });
   if (!body?.access_token) {
-    throw new ApiError(500, GENERIC_ERROR);
+    throw new ApiError(500, SERVER_ERROR);
   }
   setAccessToken(body.access_token);
 }

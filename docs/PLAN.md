@@ -34,10 +34,10 @@ Sorumlu: **GVU** Göktuğ Vefa Uysal · **EU** Emre Umar · **ND** Nabi Doğan. 
 - [ ] ND: Aydınlatma metni ve rıza metni taslağı (`docs/kvkk/`), güvenlik test listesi
 
 ## Faz 4 – Arayüz altyapısı ve tasarım sistemi  *(G2 çıktılarının koda dökülmesi: H2–H4)*
-- [ ] EU: Tailwind CSS, renk/tipografi belirteçleri (kontrast ≥ 4,5:1), temel bileşenler (Button, Input, Alert, Modal)
-- [ ] EU: Düzen (header/nav/footer), yönlendirme, korumalı rotalar
-- [ ] EU: API istemci katmanı (`src/api/`), merkezi hata yönetimi
-- [ ] ND: Erişilebilirlik kontrol listesi + `axe` taraması (ER-01…ER-07)
+- [x] EU: Tailwind CSS, renk/tipografi belirteçleri (kontrast ≥ 4,5:1), temel bileşenler (Button, Input, Alert, Modal)
+- [x] EU: Düzen (header/nav/footer), yönlendirme, korumalı rotalar
+- [x] EU: API istemci katmanı (`src/api/`), merkezi hata yönetimi
+- [x] ND: Erişilebilirlik kontrol listesi + `axe` taraması (ER-01…ER-07)
 
 ## Faz 5 – Modül, ders ve alıştırma yönetimi  *(G5: H6–H8)*
 - [ ] GVU: Modül/ders/alıştırma API'leri (listeleme, detay, eğitmen CRUD, rol kontrollü)

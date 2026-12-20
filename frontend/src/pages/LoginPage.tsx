@@ -1,8 +1,12 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ApiError, GENERIC_ERROR, LOGIN_FAILED } from "../api/errors";
+import { ApiError, LOGIN_FAILED, userFacingMessage } from "../api/errors";
 import { useAuth } from "../auth/AuthContext";
 import { LiveError } from "../components/LiveError";
+import { Alert } from "../components/ui/Alert";
+import { Button } from "../components/ui/Button";
+import { Input } from "../components/ui/Input";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { firstError, validateLogin, type FieldErrors } from "../validation/auth";
 
 type LoginState = {
@@ -15,6 +19,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const state = (location.state ?? {}) as LoginState;
+  usePageTitle("Giriş");
 
   const [eposta, setEposta] = useState("");
   const [sifre, setSifre] = useState("");
@@ -46,7 +51,7 @@ export function LoginPage() {
       if (error instanceof ApiError && error.status === 401) {
         setFormError(LOGIN_FAILED);
       } else {
-        setFormError(error instanceof ApiError ? error.message : GENERIC_ERROR);
+        setFormError(userFacingMessage(error));
       }
     } finally {
       setSubmitting(false);
@@ -55,67 +60,55 @@ export function LoginPage() {
 
   return (
     <>
-      <h1>Giriş</h1>
+      <h1 className="text-3xl text-primary-700">Giriş</h1>
       {state.registered ? (
-        <p className="success" role="status">
-          Kayıt tamamlandı. Şimdi giriş yapabilirsiniz.
-        </p>
+        <Alert tone="success">Kayıt tamamlandı. Şimdi giriş yapabilirsiniz.</Alert>
       ) : null}
       <LiveError id="giris-hata" message={formError} />
-      <form className="form" onSubmit={(event) => void onSubmit(event)} noValidate>
-        <div className="field">
-          <label htmlFor="giris-eposta">E-posta</label>
-          <input
-            id="giris-eposta"
-            name="eposta"
-            type="email"
-            autoComplete="username"
-            value={eposta}
-            onChange={(event) => {
-              setEposta(event.target.value);
-              clearErrors();
-            }}
-            aria-invalid={Boolean(fieldErrors.eposta)}
-            aria-describedby={fieldErrors.eposta ? "giris-eposta-hata" : undefined}
-            required
-          />
-          {fieldErrors.eposta ? (
-            <p id="giris-eposta-hata" className="field-error">
-              {fieldErrors.eposta}
-            </p>
-          ) : null}
-        </div>
-        <div className="field">
-          <label htmlFor="giris-sifre">Şifre</label>
-          <input
-            id="giris-sifre"
-            name="sifre"
-            type="password"
-            autoComplete="current-password"
-            value={sifre}
-            onChange={(event) => {
-              setSifre(event.target.value);
-              clearErrors();
-            }}
-            aria-invalid={Boolean(fieldErrors.sifre)}
-            aria-describedby={fieldErrors.sifre ? "giris-sifre-hata" : undefined}
-            required
-          />
-          {fieldErrors.sifre ? (
-            <p id="giris-sifre-hata" className="field-error">
-              {fieldErrors.sifre}
-            </p>
-          ) : null}
-        </div>
-        <button type="submit" className="button" disabled={submitting}>
+      <form className="grid gap-4" onSubmit={(event) => void onSubmit(event)} noValidate>
+        <Input
+          id="giris-eposta"
+          label="E-posta"
+          name="eposta"
+          type="email"
+          autoComplete="username"
+          value={eposta}
+          onChange={(event) => {
+            setEposta(event.target.value);
+            clearErrors();
+          }}
+          error={fieldErrors.eposta}
+          required
+        />
+        <Input
+          id="giris-sifre"
+          label="Şifre"
+          name="sifre"
+          type="password"
+          autoComplete="current-password"
+          value={sifre}
+          onChange={(event) => {
+            setSifre(event.target.value);
+            clearErrors();
+          }}
+          error={fieldErrors.sifre}
+          required
+        />
+        <Button type="submit" loading={submitting} disabled={submitting}>
           {submitting ? "Giriş yapılıyor…" : "Giriş yap"}
-        </button>
+        </Button>
       </form>
       <p>
-        <Link to="/sifre-sifirlama-istek">Şifremi unuttum</Link>
+        <Link className="text-primary-700 underline" to="/sifre-sifirlama-istek">
+          Şifremi unuttum
+        </Link>
       </p>
       <p>
-        Hesabınız yoksa <Link to="/kayit">kayıt olun</Link>.
+        Hesabınız yoksa{" "}
+        <Link className="text-primary-700 underline" to="/kayit">
+          kayıt olun
+        </Link>
+        .
       </p>
     </>
   );

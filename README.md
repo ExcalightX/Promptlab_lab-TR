@@ -39,7 +39,7 @@ Ders: Proje Çalışmaları (PRJ300) · Öğretim Elemanı: Esin Oruç · Aralı
 | Veritabanı | PostgreSQL |
 | Kimlik doğrulama | JWT, bcrypt, OAuth2 password flow |
 | Yapay zekâ servisi | Harici LLM API (REST) |
-| Test | pytest, Vitest, React Testing Library, Playwright |
+| Test | pytest, Vitest, React Testing Library, vitest-axe, Playwright |
 | Dağıtım | Docker, Docker Compose, Nginx |
 | Sürüm kontrolü ve CI/CD | Git, GitHub, GitHub Actions |
 | Tasarım | Figma |
@@ -82,7 +82,7 @@ uvicorn app.main:get_app --factory --reload             # http://localhost:8000/
 cd frontend
 npm install
 npm run dev                                             # http://localhost:5173
-npm run typecheck && npm test
+npm run typecheck && npm test && npm run build
 
 # 4) Veritabanı — .env içindeki POSTGRES_* ve DATABASE_URL değerlerini doldurun
 docker compose up -d db
@@ -114,6 +114,8 @@ Commit öncesi kontroller için: `pip install pre-commit && pre-commit install`.
 ## Kurallar ve Plan
 
 - Faz planı ve görev dağılımı: [`docs/PLAN.md`](docs/PLAN.md)
+- Tasarım sistemi: [`docs/tasarim-sistemi.md`](docs/tasarim-sistemi.md)
+- Erişilebilirlik kontrol listesi: [`docs/erisilebilirlik-kontrol-listesi.md`](docs/erisilebilirlik-kontrol-listesi.md)
 - Cursor kuralları: [`.cursor/rules/`](.cursor/rules) — güvenlik, KVKK, profesyonel iş akışı, backend/frontend/test standartları
 - Güvenlik politikası: [`SECURITY.md`](SECURITY.md)
 
@@ -129,4 +131,4 @@ Proje 14 haftalık takvimde, iteratif (çevik) yaklaşımla yürütülmektedir. 
 
 ## Durum
 
-Proje geliştirme süreci başlatılmıştır (2. Aşama); **Faz 1 (temel altyapı)**, **Faz 2 (veritabanı şeması, migration ve seed)** ve **Faz 3 backend (kimlik doğrulama, yetkilendirme ve KVKK kayıt)** tamamlanmıştır. Faz 3 arayüz ve KVKK metin taslakları henüz açık işlerdir. Proje tamamlanmış değildir; çalışmalar düzenli olarak bu depoya aktarılmaktadır.
+Proje geliştirme süreci başlatılmıştır (2. Aşama); **Faz 1 (temel altyapı)**, **Faz 2 (veritabanı şeması, migration ve seed)**, **Faz 3 (kimlik doğrulama, yetkilendirme, KVKK kayıt ve ekranları)** ve **Faz 4 (tasarım sistemi ve erişilebilirlik altyapısı)** tamamlanmıştır. KVKK metin taslakları (`docs/kvkk/`) henüz açık iştir. Lighthouse, NVDA, %200 büyütme ve 360 px elle kontrolleri [`docs/erisilebilirlik-kontrol-listesi.md`](docs/erisilebilirlik-kontrol-listesi.md) içinde doldurulacaktır. Proje tamamlanmış değildir; çalışmalar düzenli olarak bu depoya aktarılmaktadır.
