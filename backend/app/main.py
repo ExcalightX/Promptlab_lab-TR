@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import admin_test, auth, health, me
+from app.api.v1 import admin_test, auth, health, learning, me
 from app.core.config import Settings
 from app.core.security import utc_now
 from app.core.security_headers import SecurityHeadersMiddleware
@@ -57,6 +57,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router, prefix="/api/v1")
     app.include_router(auth.router, prefix="/api/v1")
     app.include_router(me.router, prefix="/api/v1")
+    app.include_router(learning.router, prefix="/api/v1")
+    app.include_router(learning.management, prefix="/api/v1")
 
     if settings.app_env == "test":
         app.include_router(admin_test.router, prefix="/api/v1")

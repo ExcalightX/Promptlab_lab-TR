@@ -5,6 +5,7 @@ import logging
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.db.learning_seed import seed_learning
 from app.db.session import session_scope
 from app.models import Kategori, Rol, Rozet
 
@@ -49,7 +50,8 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
     with session_scope() as session:
         seed(session)
-    logger.info("Örnek rol, kategori ve rozet kayıtları hazır.")
+        seed_learning(session)
+    logger.info("Örnek rol, kategori, rozet ve öğrenme içerikleri hazır.")
 
 
 if __name__ == "__main__":

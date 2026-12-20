@@ -131,6 +131,8 @@ class Ders(Base):
     )
     baslik: Mapped[str] = mapped_column(String(150))
     icerik: Mapped[str] = mapped_column(Text)
+    gorsel_yolu: Mapped[str | None] = mapped_column(String(240))
+    gorsel_alternatif_metni: Mapped[str | None] = mapped_column(String(150))
     sure_dk: Mapped[int | None] = mapped_column(SmallInteger)
     sira_no: Mapped[int] = mapped_column(SmallInteger)
 
@@ -152,6 +154,20 @@ class Alistirma(Base):
     azami_puan: Mapped[int | None] = mapped_column(
         SmallInteger, server_default=text("100"), default=100
     )
+
+
+class IcerikDegisikligi(Base):
+    __tablename__ = "icerik_degisiklikleri"
+    __table_args__ = (Index("ix_icerik_degisiklikleri_kullanici_id", "kullanici_id"),)
+
+    degisiklik_id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    kullanici_id: Mapped[int | None] = mapped_column(
+        ForeignKey("kullanicilar.kullanici_id", ondelete="SET NULL"),
+    )
+    kaynak: Mapped[str] = mapped_column(String(15))
+    kaynak_id: Mapped[int] = mapped_column(Integer)
+    islem: Mapped[str] = mapped_column(String(15))
+    zaman: Mapped[datetime] = mapped_column(DateTime(timezone=False), server_default=UTC_NOW)
 
 
 class Deneme(Base):
