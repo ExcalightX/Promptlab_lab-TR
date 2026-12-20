@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { HomePage } from "./pages/HomePage";
+import { ExercisePage, LessonPage, ModulePage, ModulesPage } from "./pages/LearningPages";
 import { LoginPage } from "./pages/LoginPage";
 import { PasswordResetConfirmPage } from "./pages/PasswordResetConfirmPage";
 import { PasswordResetRequestPage } from "./pages/PasswordResetRequestPage";
@@ -14,6 +15,38 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/kayit" element={<RegisterPage />} />
+        <Route
+          path="/moduller"
+          element={
+            <ProtectedRoute>
+              <ModulesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/moduller/:id"
+          element={
+            <ProtectedRoute>
+              <ModulePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dersler/:id"
+          element={
+            <ProtectedRoute>
+              <LessonPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/alistirmalar/:id"
+          element={
+            <ProtectedRoute>
+              <ExercisePage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/giris" element={<LoginPage />} />
         <Route path="/sifre-sifirlama-istek" element={<PasswordResetRequestPage />} />
         <Route path="/sifre-sifirlama" element={<PasswordResetConfirmPage />} />

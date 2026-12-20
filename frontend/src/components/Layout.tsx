@@ -56,6 +56,9 @@ export function Layout() {
             </NavLink>
             {status === "authenticated" ? (
               <>
+                <NavLink to="/moduller" className={NAV_LINK_CLASS} onClick={closeMenu}>
+                  Modüller
+                </NavLink>
                 <NavLink to="/me" className={NAV_LINK_CLASS} onClick={closeMenu}>
                   Profilim
                 </NavLink>
