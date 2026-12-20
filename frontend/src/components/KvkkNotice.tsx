@@ -4,34 +4,36 @@ type KvkkNoticeProps = {
 
 export function KvkkNotice({ showGuardian }: KvkkNoticeProps) {
   return (
-    <div className="kvkk-stack">
-      <p className="draft-banner" role="note">
+    <div className="mb-6 grid gap-4">
+      <p className="m-0 rounded-md border border-neutral-600 bg-neutral-100 px-4 py-3 text-neutral-900" role="note">
         Taslak metinlerdir. Yayına çıkmadan hukuk danışmanlığı gerekir.
       </p>
 
-      <section className="notice" aria-labelledby="aydinlatma-baslik">
-        <h2 id="aydinlatma-baslik">Aydınlatma metni</h2>
-        <p className="hint">Sürüm: v1 · 20 Aralık 2026</p>
-        <div className="notice-scroll" tabIndex={0}>
+      <section className="rounded-md border border-neutral-600 p-4" aria-labelledby="aydinlatma-baslik">
+        <h2 id="aydinlatma-baslik" className="text-xl text-primary-700">
+          Aydınlatma metni
+        </h2>
+        <p className="text-sm text-neutral-700">Sürüm: v1 · 20 Aralık 2026</p>
+        <div className="max-h-56 overflow-auto pr-1" tabIndex={0}>
           <p>
             Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m. 10 uyarınca sizi
             bilgilendirmek içindir. Aydınlatma, açık rızadan ayrıdır. Aydınlatma metnini okumanız,
             açık rıza verdiğiniz anlamına gelmez.
           </p>
 
-          <h3>Veri sorumlusu</h3>
+          <h3 className="mb-1 mt-4 text-base text-neutral-900">Veri sorumlusu</h3>
           <p>
             Veri sorumlusu henüz kesinleşmemiştir. Yayına çıkmadan önce unvan, adres, e-posta,
             başvuru adresi ve VERBİS durumu doldurulur. Gerçek kullanıcılara açılmadan önce hukuk
             danışmanlığı alınır.
           </p>
 
-          <h3>Hangi veriler işlenir?</h3>
+          <h3 className="mb-1 mt-4 text-base text-neutral-900">Hangi veriler işlenir?</h3>
           <p>
             Yalnızca hizmet için gerekli veriler toplanır. T.C. kimlik numarası, telefon, adres ve
             tam doğum tarihi istenmez ve saklanmaz.
           </p>
-          <ul>
+          <ul className="mt-2 list-disc pl-5">
             <li>Ad-soyad: hesabınızı tanımak ve size hitap etmek</li>
             <li>E-posta: kayıt, giriş ve şifre sıfırlama</li>
             <li>Doğum yılı: 18 yaş kontrolü ve veli/vasi onayı akışı</li>
@@ -44,8 +46,8 @@ export function KvkkNotice({ showGuardian }: KvkkNoticeProps) {
             telefonu istenmez.
           </p>
 
-          <h3>Veriler hangi amaçla işlenir?</h3>
-          <ul>
+          <h3 className="mb-1 mt-4 text-base text-neutral-900">Veriler hangi amaçla işlenir?</h3>
+          <ul className="mt-2 list-disc pl-5">
             <li>Hesap açmak, giriş yapmak ve şifreyi sıfırlamak</li>
             <li>Ders, alıştırma, ilerleme, puan ve rozet hizmetini sunmak</li>
             <li>Yazdığınız promptu ölçütlere göre değerlendirip gerekçeli geri bildirim vermek</li>
@@ -56,14 +58,14 @@ export function KvkkNotice({ showGuardian }: KvkkNoticeProps) {
           </ul>
           <p>Verileriniz reklam veya satış amacıyla kullanılmaz.</p>
 
-          <h3>Hukuki sebep</h3>
+          <h3 className="mb-1 mt-4 text-base text-neutral-900">Hukuki sebep</h3>
           <p>
             Bu bölüm taslaktır. Öngörülen dayanaklar: sözleşmenin kurulması ve ifası, meşru menfaat,
             açık rıza gereken hâller ve yurt dışına aktarım. Kesin hukuki sebepler hukuk
             danışmanlığıyla netleşir.
           </p>
 
-          <h3>Yapay zekâ servisi ve yurt dışına aktarım</h3>
+          <h3 className="mb-1 mt-4 text-base text-neutral-900">Yapay zekâ servisi ve yurt dışına aktarım</h3>
           <p>
             Alıştırma geri bildirimi için harici bir yapay zekâ servisi kullanılabilir. Bu servisin
             sunucuları yurt dışında olabilir. Prompt metniniz servise gitmeden önce kişisel veri
@@ -72,14 +74,14 @@ export function KvkkNotice({ showGuardian }: KvkkNoticeProps) {
             tarafından üretilir; kesin hüküm değildir.
           </p>
 
-          <h3>Veriler kimlere aktarılabilir?</h3>
+          <h3 className="mb-1 mt-4 text-base text-neutral-900">Veriler kimlere aktarılabilir?</h3>
           <p>
             Barındırma ve veritabanı hizmeti, yapay zekâ servisi (yalnızca maskelenmiş prompt metni)
             ve kanunen yetkili kamu kurumları. Eğitmenler adınızı, e-postanızı veya tek başınıza sizi
             tanımlayan kayıtları görmez.
           </p>
 
-          <h3>Saklama ve silme</h3>
+          <h3 className="mb-1 mt-4 text-base text-neutral-900">Saklama ve silme</h3>
           <p>
             Hesabınız açık olduğu sürece veriler eğitim hizmeti için saklanır. Hesabınızı
             sildiğinizde kişisel verileriniz 30 gün içinde silinir veya anonimleştirilir. Yedeklerde
@@ -87,7 +89,7 @@ export function KvkkNotice({ showGuardian }: KvkkNoticeProps) {
             sonraki geliştirme aşamasında açılacaktır.
           </p>
 
-          <h3>KVKK m. 11 kapsamındaki haklarınız</h3>
+          <h3 className="mb-1 mt-4 text-base text-neutral-900">KVKK m. 11 kapsamındaki haklarınız</h3>
           <p>
             Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltme, silme, aktarılan
             üçüncü kişileri bilme, otomatik analize itiraz ve zararın giderilmesini isteme
@@ -95,7 +97,7 @@ export function KvkkNotice({ showGuardian }: KvkkNoticeProps) {
             indirebilir ve hesabınızı silebilirsiniz.
           </p>
 
-          <h3>Başvuru yolu</h3>
+          <h3 className="mb-1 mt-4 text-base text-neutral-900">Başvuru yolu</h3>
           <p>
             Haklarınızı kullanmak için veri sorumlusuna başvurabilirsiniz. Başvuru yeri yayından
             önce doldurulur. Başvurular en geç 30 gün içinde sonuçlandırılır. Kayıt sırasında bu
@@ -104,21 +106,23 @@ export function KvkkNotice({ showGuardian }: KvkkNoticeProps) {
         </div>
       </section>
 
-      <section className="notice" aria-labelledby="acik-riza-baslik">
-        <h2 id="acik-riza-baslik">Açık rıza metni</h2>
-        <p className="hint">Sürüm: v1 · Bu metin aydınlatmadan ayrıdır.</p>
-        <div className="notice-scroll" tabIndex={0}>
+      <section className="rounded-md border border-neutral-600 p-4" aria-labelledby="acik-riza-baslik">
+        <h2 id="acik-riza-baslik" className="text-xl text-primary-700">
+          Açık rıza metni
+        </h2>
+        <p className="text-sm text-neutral-700">Sürüm: v1 · Bu metin aydınlatmadan ayrıdır.</p>
+        <div className="max-h-56 overflow-auto pr-1" tabIndex={0}>
           <p>
             Açık rıza, kanunun rıza istediği belirli bir işlem için özgür iradeyle verilen ayrı bir
             onaydır. Bu metni okumak tek başına rıza vermek değildir. Kayıt formundaki aydınlatma,
             açık rıza yerine geçmez. Açık rıza kutusu önceden işaretli olmaz.
           </p>
-          <h3>Rıza istenen konu</h3>
+          <h3 className="mb-1 mt-4 text-base text-neutral-900">Rıza istenen konu</h3>
           <p>
             Alıştırma geri bildirimi için, yazdığınız prompt metninin kişisel veri kalıpları
             maskelendikten sonra yurt dışında bulunabilecek bir yapay zekâ servisine gönderilmesi.
           </p>
-          <ul>
+          <ul className="mt-2 list-disc pl-5">
             <li>Yapay zekâ servisinin sunucuları yurt dışında olabilir (KVKK m. 9).</li>
             <li>
               Prompt, servise gitmeden önce maskelenir. T.C. kimlik numarası, telefon, e-posta ve
@@ -146,10 +150,12 @@ export function KvkkNotice({ showGuardian }: KvkkNoticeProps) {
       </section>
 
       {showGuardian ? (
-        <section className="notice" aria-labelledby="veli-onayi-baslik">
-          <h2 id="veli-onayi-baslik">Veli / vasi onay beyanı</h2>
-          <p className="hint">Sürüm: v1 · 18 yaşından küçük kayıt için</p>
-          <div className="notice-scroll" tabIndex={0}>
+        <section className="rounded-md border border-neutral-600 p-4" aria-labelledby="veli-onayi-baslik">
+          <h2 id="veli-onayi-baslik" className="text-xl text-primary-700">
+            Veli / vasi onay beyanı
+          </h2>
+          <p className="text-sm text-neutral-700">Sürüm: v1 · 18 yaşından küçük kayıt için</p>
+          <div className="max-h-56 overflow-auto pr-1" tabIndex={0}>
             <p>
               Kayıt sırasında tam doğum tarihi istenmez. Yalnızca doğum yılı alınır. İçinde
               bulunulan yıldan doğum yılı çıkarıldığında 18 yaşından küçük görünen kullanıcılar bu
