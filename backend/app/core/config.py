@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     secret_key: SecretStr = Field(min_length=32)
     database_url: SecretStr | None = None
     cors_origins: list[str] = ["http://localhost:5173"]
+    kvkk_metin_surumu: str = Field(default="v1", min_length=1, max_length=20)
+    frontend_base_url: str = "http://localhost:5173"
 
     @field_validator("secret_key")
     @classmethod
