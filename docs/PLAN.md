@@ -27,9 +27,9 @@ Sorumlu: **GVU** Göktuğ Vefa Uysal · **EU** Emre Umar · **ND** Nabi Doğan. 
 - [x] ND: ER diyagramı ile şemanın uyum kontrolü (`docs/`)
 
 ## Faz 3 – Kimlik doğrulama, yetkilendirme ve KVKK kayıt akışı  *(G4: H4–H6)*
-- [ ] GVU: Kayıt (aydınlatma metni + ayrı açık rıza + yaş/veli onayı akışı), giriş, çıkış, şifre sıfırlama
-- [ ] GVU: bcrypt (≥12), JWT (30 dk / 7 gün), 5 hatalı denemede 15 dk kilit
-- [ ] GVU: `require_role` bağımlılığı; yetkisiz → 403 testleri (%100)
+- [x] GVU: Kayıt (aydınlatma metni + ayrı açık rıza + yaş/veli onayı akışı), giriş, çıkış, şifre sıfırlama
+- [x] GVU: bcrypt (≥12), JWT (30 dk / 7 gün), 5 hatalı denemede 15 dk kilit
+- [x] GVU: `require_role` bağımlılığı; yetkisiz → 403 testleri (%100)
 - [ ] EU: Kayıt/giriş/şifre sıfırlama ekranları (erişilebilir formlar, Türkçe hata mesajları)
 - [ ] ND: Aydınlatma metni ve rıza metni taslağı (`docs/kvkk/`), güvenlik test listesi
 
@@ -90,3 +90,5 @@ Sorumlu: **GVU** Göktuğ Vefa Uysal · **EU** Emre Umar · **ND** Nabi Doğan. 
 - Faz sırası bağımlılık sırasıdır; Faz 4 (arayüz) Faz 2–3 ile paralel yürütülebilir.
 - Yeni gereksinim veya kapsam değişikliği bu dosyaya eklenmeden koda girmez.
 - Gerçek kullanıcılara açılmadan önce hukuk danışmanlığı ve VERBİS durumu netleştirilir.
+- Faz 3: e-posta doğrulama Faz 11'e ertelendi.
+- Faz 3: veli onayı yalnızca beyandır (`veli_onayi_beyani`); gerçek doğrulama hukuki karardır.

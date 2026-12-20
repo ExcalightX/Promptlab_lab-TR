@@ -93,6 +93,22 @@ alembic upgrade head
 python -m app.db.seed
 ```
 
+### Kimlik doğrulama uçları (`/api/v1`)
+
+Ayrıntılı kararlar: [`docs/kimlik-dogrulama-tasarimi.md`](docs/kimlik-dogrulama-tasarimi.md).
+
+| Yöntem | Yol | Açıklama |
+|---|---|---|
+| POST | `/auth/register` | Kayıt. `kvkk_onayi=true` zorunlu. 18 yaş altı için `veli_onayi_beyani=true`. Rol: Öğrenci. |
+| POST | `/auth/login` | Giriş. Gövde: erişim JWT (30 dk). Yenileme belirteci HttpOnly çerezde (7 gün). |
+| POST | `/auth/refresh` | Çerezdeki yenileme belirtecini döndürür; eski belirteç geçersiz olur. |
+| POST | `/auth/logout` | Yenileme belirtecini iptal eder, çerezi siler. |
+| POST | `/auth/sifre-sifirlama/istek` | Her durumda 202. Geliştirmede bağlantı konsola yazılır. |
+| POST | `/auth/sifre-sifirlama/onay` | Tek kullanımlık jeton (30 dk) ile yeni şifre; eski oturumlar düşer. |
+| GET | `/me` | Bearer erişim belirteci ile oturumdaki kullanıcı. |
+
+Giriş hatasında mesaj her zaman `E-posta veya şifre hatalı`dır. Beş ardışık hatalı denemede hesap 15 dakika kilitlenir. Yanıtlarda `sifre_hash` yer almaz.
+
 Commit öncesi kontroller için: `pip install pre-commit && pre-commit install`.
 
 ## Kurallar ve Plan
@@ -113,4 +129,4 @@ Proje 14 haftalık takvimde, iteratif (çevik) yaklaşımla yürütülmektedir. 
 
 ## Durum
 
-Proje geliştirme süreci başlatılmıştır (2. Aşama); **Faz 1 (temel altyapı)** ve **Faz 2 (veritabanı şeması, migration ve seed)** tamamlanmıştır. Proje tamamlanmış değildir; çalışmalar düzenli olarak bu depoya aktarılmaktadır.
+Proje geliştirme süreci başlatılmıştır (2. Aşama); **Faz 1 (temel altyapı)**, **Faz 2 (veritabanı şeması, migration ve seed)** ve **Faz 3 backend (kimlik doğrulama, yetkilendirme ve KVKK kayıt)** tamamlanmıştır. Faz 3 arayüz ve KVKK metin taslakları henüz açık işlerdir. Proje tamamlanmış değildir; çalışmalar düzenli olarak bu depoya aktarılmaktadır.

@@ -207,3 +207,38 @@ Kullanıcı–rozet ilişkisini tutan ara tablo.
 | rozetler          | kullanici_rozetleri | kullanici_rozetleri.rozet_id     | CASCADE          | Kullanıcı–rozet çoka-çok ilişkisi       |
 
 Not: kullanıcı–rozet ve kullanıcı–prompt puanlama gibi çoka-çok (N:M) ilişkiler, ara tablolar (kullanici_rozetleri, degerlendirmeler) ile iki adet bire-çok ilişkiye ayrıştırılmıştır.
+
+## Faz 3 eklemeleri
+
+Gerekçe: rapor şemasında hesap kilidi, çıkışta yenileme iptali, şifre sıfırlama jetonu ve KVKK metin sürümü için yer yoktur. Bu ekler kişisel veri sütunu eklemez; jetonların kendisi saklanmaz, yalnızca SHA-256 özeti tutulur.
+
+### kullanicilar (ek sütunlar)
+
+| **Sütun** | **Veri tipi** | **Anahtar / kısıt** | **Açıklama** |
+|-----------|---------------|---------------------|--------------|
+| basarisiz_giris_sayisi | INTEGER | NOT NULL, DEFAULT 0 | Ardışık hatalı giriş sayısı |
+| kilit_bitis | TIMESTAMP | NULL olabilir | Kilidin biteceği UTC zaman |
+| kvkk_metin_surumu | VARCHAR(20) | NOT NULL, DEFAULT 'v1' | Onaylanan aydınlatma metni sürümü |
+
+### yenileme_jetonlari
+
+| **Sütun** | **Veri tipi** | **Anahtar / kısıt** | **Açıklama** |
+|-----------|---------------|---------------------|--------------|
+| jeton_id | SERIAL | PK | Kayıt kimliği |
+| kullanici_id | INTEGER | FK → kullanicilar.kullanici_id, ON DELETE CASCADE, NOT NULL | Jeton sahibi |
+| jeton_ozeti | VARCHAR(64) | UNIQUE, NOT NULL | Yenileme belirtecinin SHA-256 özeti |
+| olusturma_zamani | TIMESTAMP | NOT NULL, DEFAULT UTC | Üretim zamanı |
+| bitis_zamani | TIMESTAMP | NOT NULL | 7 günlük sürenin sonu |
+| iptal_edildi_mi | BOOLEAN | NOT NULL, DEFAULT FALSE | Çıkış, döndürme veya sıfırlama ile iptal |
+
+### sifre_sifirlama_jetonlari
+
+| **Sütun** | **Veri tipi** | **Anahtar / kısıt** | **Açıklama** |
+|-----------|---------------|---------------------|--------------|
+| jeton_id | SERIAL | PK | Kayıt kimliği |
+| kullanici_id | INTEGER | FK → kullanicilar.kullanici_id, ON DELETE CASCADE, NOT NULL | Jeton sahibi |
+| jeton_ozeti | VARCHAR(64) | UNIQUE, NOT NULL | Sıfırlama jetonunun SHA-256 özeti |
+| bitis_zamani | TIMESTAMP | NOT NULL | 30 dakikalık sürenin sonu |
+| kullanildi_mi | BOOLEAN | NOT NULL, DEFAULT FALSE | Tek kullanımlık işaret |
+
+Silme: kullanıcı silinince her iki jeton tablosundaki satırlar CASCADE ile silinir.

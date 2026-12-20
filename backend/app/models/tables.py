@@ -59,6 +59,48 @@ class Kullanici(Base):
     kayit_tarihi: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=False), server_default=UTC_NOW
     )
+    basarisiz_giris_sayisi: Mapped[int] = mapped_column(
+        Integer, nullable=False, server_default=text("0"), default=0
+    )
+    kilit_bitis: Mapped[datetime | None] = mapped_column(DateTime(timezone=False))
+    kvkk_metin_surumu: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default=text("'v1'"), default="v1"
+    )
+
+
+class YenilemeJetonu(Base):
+    __tablename__ = "yenileme_jetonlari"
+    __table_args__ = (Index("ix_yenileme_jetonlari_kullanici_id", "kullanici_id"),)
+
+    jeton_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    kullanici_id: Mapped[int] = mapped_column(
+        ForeignKey("kullanicilar.kullanici_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    jeton_ozeti: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    olusturma_zamani: Mapped[datetime] = mapped_column(
+        DateTime(timezone=False), nullable=False, server_default=UTC_NOW
+    )
+    bitis_zamani: Mapped[datetime] = mapped_column(DateTime(timezone=False), nullable=False)
+    iptal_edildi_mi: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=false(), default=False
+    )
+
+
+class SifreSifirlamaJetonu(Base):
+    __tablename__ = "sifre_sifirlama_jetonlari"
+    __table_args__ = (Index("ix_sifre_sifirlama_jetonlari_kullanici_id", "kullanici_id"),)
+
+    jeton_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    kullanici_id: Mapped[int] = mapped_column(
+        ForeignKey("kullanicilar.kullanici_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    jeton_ozeti: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    bitis_zamani: Mapped[datetime] = mapped_column(DateTime(timezone=False), nullable=False)
+    kullanildi_mi: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=false(), default=False
+    )
 
 
 class Modul(Base):
