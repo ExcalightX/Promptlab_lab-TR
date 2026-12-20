@@ -111,6 +111,24 @@ Giriş hatasında mesaj her zaman `E-posta veya şifre hatalı`dır. Beş ardı�
 
 Commit öncesi kontroller için: `pip install pre-commit && pre-commit install`.
 
+### Öğrenme içeriği (`/api/v1`)
+
+| Yöntem | Yol | Açıklama |
+| --- | --- | --- |
+| GET | `/moduller?seviye=baslangic` | Yayımlanmış modüller. Seviye filtresi isteğe bağlı. |
+| GET | `/moduller/{id}` | Yayımlanmış modül ve sıralı dersleri. |
+| GET | `/dersler/{id}` | Ders metni, varsa görsel ve alıştırma listesi. |
+| GET | `/alistirmalar/{id}` | Görev ve ağırlıklı değerlendirme ölçütleri. |
+| GET, POST | `/icerik-yonetimi/moduller` | Eğitmen ve yönetici için taslaklar dahil listeleme ve oluşturma. |
+| POST | `/icerik-yonetimi/dersler`, `/icerik-yonetimi/alistirmalar` | Derse veya modüle bağlı içerik oluşturma. |
+| GET, PUT, DELETE | `/icerik-yonetimi/{kaynak}/{id}` | `moduller`, `dersler` veya `alistirmalar` kaynağını okuma, tamamen güncelleme veya silme. |
+
+Öğrenme uçları erişim belirteci ister. Bir modülü yayımlamak veya yayından
+kaldırmak için yönetim isteğinde `yayinda_mi` alanını değiştirin.
+Başlangıç derslerini yüklemek için `alembic upgrade head` ardından
+`python -m app.db.seed` çalıştırın. Girişten sonra **Modüller** menüsünü açın.
+Ayrıntılar [Faz 5 kararları](docs/faz5-ogrenme-icerigi.md) belgesindedir.
+
 ## Kurallar ve Plan
 
 - Faz planı ve görev dağılımı: [`docs/PLAN.md`](docs/PLAN.md)

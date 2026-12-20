@@ -40,10 +40,12 @@ Sorumlu: **GVU** Göktuğ Vefa Uysal · **EU** Emre Umar · **ND** Nabi Doğan. 
 - [x] ND: Erişilebilirlik kontrol listesi + `axe` taraması (ER-01…ER-07)
 
 ## Faz 5 – Modül, ders ve alıştırma yönetimi  *(G5: H6–H8)*
-- [ ] GVU: Modül/ders/alıştırma API'leri (listeleme, detay, eğitmen CRUD, rol kontrollü)
-- [ ] EU: Öğrenme ekranları (modül listesi, ders görüntüleme, alıştırma sayfası)
-- [ ] ND: İlk ders içerikleri ve alıştırma ölçütleri (Türkçe, sade dil)
-- [ ] ND: API ve ekran testleri
+- [x] GVU: Modül/ders/alıştırma API'leri (listeleme, detay, eğitmen CRUD, rol kontrollü)
+- [x] EU: Öğrenme ekranları (modül listesi, ders görüntüleme, alıştırma sayfası)
+- [x] ND: İlk ders içerikleri ve alıştırma ölçütleri (Türkçe, sade dil)
+- [x] ND: API ve ekran testleri
+
+Fazın ekip incelemesi ve CI durumu GitHub PR’ından takip edilir.
 
 ## Faz 6 – Yapay zekâ geri bildirim servisi  *(G6: H7–H10)*
 - [ ] GVU: `AIProvider` soyutlaması + sahte sağlayıcı (test) + gerçek sağlayıcı (ortam değişkeniyle)
