@@ -1,0 +1,11 @@
+# Varsayılan gitleaks kurallarını kullan.
+[extend]
+useDefault = true
+
+# backend/tests/ altındaki uydurma test değerleri (ör. sahte parolalar)
+# generic-api-key olarak yanlış pozitif üretebilir. Yalnızca bu yol izinlidir.
+[allowlist]
+description = "backend/tests/ altındaki bilerek uydurulmuş test değerleri"
+paths = [
+    '''backend/tests/.*''',
+]

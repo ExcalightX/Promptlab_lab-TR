@@ -30,7 +30,7 @@ Sorumlu: **GVU** Göktuğ Vefa Uysal · **EU** Emre Umar · **ND** Nabi Doğan. 
 - [x] GVU: Kayıt (aydınlatma metni + ayrı açık rıza + yaş/veli onayı akışı), giriş, çıkış, şifre sıfırlama
 - [x] GVU: bcrypt (≥12), JWT (30 dk / 7 gün), 5 hatalı denemede 15 dk kilit
 - [x] GVU: `require_role` bağımlılığı; yetkisiz → 403 testleri (%100)
-- [ ] EU: Kayıt/giriş/şifre sıfırlama ekranları (erişilebilir formlar, Türkçe hata mesajları)
+- [x] EU: Kayıt/giriş/şifre sıfırlama ekranları (erişilebilir formlar, Türkçe hata mesajları)
 - [ ] ND: Aydınlatma metni ve rıza metni taslağı (`docs/kvkk/`), güvenlik test listesi
 
 ## Faz 4 – Arayüz altyapısı ve tasarım sistemi  *(G2 çıktılarının koda dökülmesi: H2–H4)*
