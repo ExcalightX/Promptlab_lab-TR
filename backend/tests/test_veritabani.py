@@ -54,6 +54,8 @@ TABLES = (
     "sifre_sifirlama_jetonlari",
     "icerik_degisiklikleri",
     "yz_istekleri",
+    "prompt_sikayetleri",
+    "prompt_moderasyonlari",
 )
 TRUNCATE_SQL = text(
     "TRUNCATE TABLE "
@@ -85,6 +87,7 @@ EXPECTED_COLUMNS: dict[str, dict[str, tuple[bool, str, int | None]]] = {
         "kayit_tarihi": (True, "timestamp without time zone", None),
         "basarisiz_giris_sayisi": (False, "integer", None),
         "kilit_bitis": (True, "timestamp without time zone", None),
+        "silme_zamani": (True, "timestamp without time zone", None),
         "kvkk_metin_surumu": (False, "character varying", 20),
     },
     "moduller": {
@@ -104,6 +107,22 @@ EXPECTED_COLUMNS: dict[str, dict[str, tuple[bool, str, int | None]]] = {
         "gorsel_alternatif_metni": (True, "character varying", 150),
         "sure_dk": (True, "smallint", None),
         "sira_no": (False, "smallint", None),
+    },
+    "prompt_sikayetleri": {
+        "sikayet_id": (False, "bigint", None),
+        "prompt_id": (False, "integer", None),
+        "kullanici_id": (False, "integer", None),
+        "neden": (False, "character varying", 20),
+        "cozuldu_mu": (False, "boolean", None),
+        "zaman": (False, "timestamp without time zone", None),
+    },
+    "prompt_moderasyonlari": {
+        "moderasyon_id": (False, "bigint", None),
+        "prompt_id": (False, "integer", None),
+        "kullanici_id": (True, "integer", None),
+        "karar": (False, "character varying", 15),
+        "gerekce": (True, "character varying", 500),
+        "zaman": (False, "timestamp without time zone", None),
     },
     "yz_istekleri": {
         "istek_id": (False, "bigint", None),
@@ -195,6 +214,10 @@ EXPECTED_COLUMNS: dict[str, dict[str, tuple[bool, str, int | None]]] = {
 }
 
 EXPECTED_DELETE: dict[tuple[str, str], tuple[str, str, str]] = {
+    ("prompt_sikayetleri", "prompt_id"): ("promptlar", "prompt_id", "CASCADE"),
+    ("prompt_sikayetleri", "kullanici_id"): ("kullanicilar", "kullanici_id", "CASCADE"),
+    ("prompt_moderasyonlari", "prompt_id"): ("promptlar", "prompt_id", "CASCADE"),
+    ("prompt_moderasyonlari", "kullanici_id"): ("kullanicilar", "kullanici_id", "SET NULL"),
     ("yz_istekleri", "kullanici_id"): ("kullanicilar", "kullanici_id", "CASCADE"),
     ("icerik_degisiklikleri", "kullanici_id"): ("kullanicilar", "kullanici_id", "SET NULL"),
     ("kullanicilar", "rol_id"): ("roller", "rol_id", "RESTRICT"),
@@ -219,9 +242,14 @@ EXPECTED_DELETE: dict[tuple[str, str], tuple[str, str, str]] = {
 }
 
 REQUIRED_INDEXES: dict[str, set[str]] = {
+    "prompt_sikayetleri": {"uq_prompt_sikayetleri_acik", "ix_prompt_sikayetleri_kullanici_id"},
+    "prompt_moderasyonlari": {
+        "ix_prompt_moderasyonlari_prompt_id",
+        "ix_prompt_moderasyonlari_kullanici_id",
+    },
     "yz_istekleri": {"ix_yz_istekleri_kullanici_zaman"},
     "icerik_degisiklikleri": {"ix_icerik_degisiklikleri_kullanici_id"},
-    "kullanicilar": {"ix_kullanicilar_rol_id"},
+    "kullanicilar": {"ix_kullanicilar_rol_id", "ix_kullanicilar_silme_zamani"},
     "moduller": {"ix_moduller_yayinda_mi"},
     "dersler": {"ix_dersler_modul_id"},
     "alistirmalar": {"ix_alistirmalar_ders_id"},

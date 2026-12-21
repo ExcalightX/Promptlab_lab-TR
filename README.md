@@ -159,3 +159,22 @@ alır. `PUT /api/v1/denemeler/{id}/itiraz` deneme sahibinin itirazını kaydeder
 Geliştirmede `AI_PROVIDER=demo` örnek sonuç gösterir. Gerçek değerlendirme
 için sunucuda `AI_PROVIDER=openai`, `AI_API_KEY` ve gerekirse
 `AI_MODEL` / `AI_FALLBACK_MODEL` ayarlayın. [Ayrıntılar](docs/faz6-yz-geribildirim.md)
+
+### Prompt kütüphanesi
+
+`/kutuphane` arama, kategori filtresi, tek tıkla kopyalama ve paylaşım
+akışlarını sunar. API uçları `/api/v1/kutuphane` altındadır. Yayımlanmış
+içerik misafir erişimine açıktır. Moderasyon yönetici rolü gerektirir.
+[Ayrıntılar](docs/faz7-prompt-kutuphanesi.md)
+
+### Panolar ve hesap hakları
+
+Girişten sonra **Panom**, öğrenci ilerlemesini ve rozetleri, eğitmen
+toplu raporunu veya yönetici kullanım ve hesap yönetimini açar. Profildeki
+**Verilerim ve hesabım** sayfasından veriler JSON olarak indirilebilir,
+hesap bilgileri düzeltilebilir ve silme isteği verilebilir.
+
+API uçları `/api/v1/panolar`, `/api/v1/dersler/{id}/ilerleme`,
+`/api/v1/me/veriler`, `PATCH /api/v1/me` ve
+`POST /api/v1/me/silme-talebi` altındadır. Silme görevi uygulama ile
+birlikte çalışır. [Ayrıntılar](docs/faz8-panolar-kvkk.md)

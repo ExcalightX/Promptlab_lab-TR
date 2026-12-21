@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { learningApi, levels, type Level } from "../api/learning";
+import { LessonProgressAction } from "../components/LessonProgressAction";
 import { LiveError } from "../components/LiveError";
 import { useLearningContent } from "../hooks/useLearningContent";
 import { usePageTitle } from "../hooks/usePageTitle";
@@ -90,6 +91,7 @@ export function ModulePage() {
 export function LessonPage() {
   const { id = "" } = useParams();
   const { data, error } = useLearningContent(learningApi.lesson, id);
+  const { user } = useAuth();
   usePageTitle(data?.baslik ?? "Ders");
   return (
     <>
@@ -104,6 +106,9 @@ export function LessonPage() {
           <div className="whitespace-pre-wrap break-words">{data.icerik}</div>
           {data.gorsel_yolu && data.gorsel_alternatif_metni && imagePath.test(data.gorsel_yolu) && (
             <img className="mt-4 h-auto max-w-full" src={data.gorsel_yolu} alt={data.gorsel_alternatif_metni} />
+          )}
+          {user?.rol === "Öğrenci" && (
+            <LessonProgressAction key={id} id={id} hasExercises={data.alistirmalar.length > 0} />
           )}
           <h2>Alıştırmalar</h2>
           {data.alistirmalar.length ? (

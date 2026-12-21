@@ -56,16 +56,16 @@ Fazın ekip incelemesi ve CI durumu GitHub PR’ından takip edilir.
 - [x] ND: Maskeleme ve prompt-injection testleri; yedek servis geçiş denemesi
 
 ## Faz 7 – Prompt kütüphanesi ve topluluk  *(G7: H9–H11)*
-- [ ] ND: Paylaşma, arama, kategori filtresi, puanlama (kullanıcı başına 1 oy), kopyalama – API
-- [ ] ND: Moderasyon akışı (onay, şikâyet, otomatik anahtar kelime ve kişisel veri taraması)
-- [ ] EU: Kütüphane ekranları
-- [ ] GVU: İnceleme ve yetki kontrolleri
+- [x] ND: Paylaşma, arama, kategori filtresi, puanlama (kullanıcı başına 1 oy), kopyalama – API
+- [x] ND: Moderasyon akışı (onay, şikâyet, otomatik anahtar kelime ve kişisel veri taraması)
+- [x] EU: Kütüphane ekranları
+- [x] GVU: İnceleme ve yetki kontrolleri
 
 ## Faz 8 – İlerleme, rozet, paneller ve KVKK hakları  *(G8: H10–H12)*
-- [ ] GVU: İlerleme/puan/rozet mantığı, deneme geçmişi
-- [ ] EU: Öğrenci, eğitmen ve yönetici panoları
-- [ ] GVU: Eğitmen raporları – yalnızca anonim ve toplu (en az 5 kişilik grup)
-- [ ] ND: Veri indirme, hesap silme/anonimleştirme (FR-20), silme zamanlaması (30 gün) ve testleri
+- [x] GVU: İlerleme/puan/rozet mantığı, deneme geçmişi
+- [x] EU: Öğrenci, eğitmen ve yönetici panoları
+- [x] GVU: Eğitmen raporları – yalnızca anonim ve toplu (en az 5 kişilik grup)
+- [x] ND: Veri indirme, hesap silme/anonimleştirme (FR-20), silme zamanlaması (30 gün) ve testleri
 
 ## Faz 9 – Entegrasyon, güvenlik ve erişilebilirlik testleri  *(G9: H11–H13)*
 - [ ] ND: Entegrasyon ve uçtan uca testler (Playwright), test raporu

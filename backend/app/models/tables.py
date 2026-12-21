@@ -42,7 +42,10 @@ class Rol(Base):
 
 class Kullanici(Base):
     __tablename__ = "kullanicilar"
-    __table_args__ = (Index("ix_kullanicilar_rol_id", "rol_id"),)
+    __table_args__ = (
+        Index("ix_kullanicilar_rol_id", "rol_id"),
+        Index("ix_kullanicilar_silme_zamani", "silme_zamani"),
+    )
 
     kullanici_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     rol_id: Mapped[int | None] = mapped_column(
@@ -63,6 +66,7 @@ class Kullanici(Base):
         Integer, nullable=False, server_default=text("0"), default=0
     )
     kilit_bitis: Mapped[datetime | None] = mapped_column(DateTime(timezone=False))
+    silme_zamani: Mapped[datetime | None] = mapped_column(DateTime(timezone=False))
     kvkk_metin_surumu: Mapped[str] = mapped_column(
         String(20), nullable=False, server_default=text("'v1'"), default="v1"
     )
@@ -262,6 +266,46 @@ class Prompt(Base):
     olusturma_tarihi: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=False), server_default=UTC_NOW
     )
+
+
+class PromptSikayeti(Base):
+    __tablename__ = "prompt_sikayetleri"
+    __table_args__ = (
+        Index(
+            "uq_prompt_sikayetleri_acik",
+            "prompt_id",
+            "kullanici_id",
+            unique=True,
+            postgresql_where=text("cozuldu_mu = false"),
+        ),
+        Index("ix_prompt_sikayetleri_kullanici_id", "kullanici_id"),
+    )
+
+    sikayet_id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    prompt_id: Mapped[int] = mapped_column(ForeignKey("promptlar.prompt_id", ondelete="CASCADE"))
+    kullanici_id: Mapped[int] = mapped_column(
+        ForeignKey("kullanicilar.kullanici_id", ondelete="CASCADE")
+    )
+    neden: Mapped[str] = mapped_column(String(20))
+    cozuldu_mu: Mapped[bool] = mapped_column(Boolean, server_default=false())
+    zaman: Mapped[datetime] = mapped_column(DateTime(timezone=False), server_default=UTC_NOW)
+
+
+class PromptModerasyonu(Base):
+    __tablename__ = "prompt_moderasyonlari"
+    __table_args__ = (
+        Index("ix_prompt_moderasyonlari_prompt_id", "prompt_id"),
+        Index("ix_prompt_moderasyonlari_kullanici_id", "kullanici_id"),
+    )
+
+    moderasyon_id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    prompt_id: Mapped[int] = mapped_column(ForeignKey("promptlar.prompt_id", ondelete="CASCADE"))
+    kullanici_id: Mapped[int | None] = mapped_column(
+        ForeignKey("kullanicilar.kullanici_id", ondelete="SET NULL")
+    )
+    karar: Mapped[str] = mapped_column(String(15))
+    gerekce: Mapped[str | None] = mapped_column(String(500))
+    zaman: Mapped[datetime] = mapped_column(DateTime(timezone=False), server_default=UTC_NOW)
 
 
 class Degerlendirme(Base):

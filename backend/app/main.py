@@ -1,15 +1,17 @@
+import asyncio
 import logging
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import admin_test, auth, evaluation, health, learning, me
+from app.api.v1 import admin_test, auth, dashboard, evaluation, health, learning, library, me
 from app.core.config import Settings
 from app.core.security import utc_now
 from app.core.security_headers import SecurityHeadersMiddleware
 from app.db.session import create_engine_from_settings, create_session_factory
+from app.services.account_rights import run_deletion_worker
 from app.services.ai_provider import providers_for
 from app.services.mail import mail_sender_for_env
 
@@ -22,10 +24,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        yield
-        engine = getattr(app.state, "engine", None)
-        if engine is not None:
-            engine.dispose()
+        factory = app.state.session_factory
+        worker = (
+            asyncio.create_task(run_deletion_worker(factory))
+            if factory is not None and settings.app_env != "test"
+            else None
+        )
+        try:
+            yield
+        finally:
+            if worker is not None:
+                worker.cancel()
+                with suppress(asyncio.CancelledError):
+                    await worker
+            engine = app.state.engine
+            if engine is not None:
+                engine.dispose()
 
     app = FastAPI(
         title="promptlab_TR API",
@@ -59,7 +73,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router, prefix="/api/v1")
     app.include_router(auth.router, prefix="/api/v1")
     app.include_router(me.router, prefix="/api/v1")
+    app.include_router(dashboard.router, prefix="/api/v1")
     app.include_router(evaluation.router, prefix="/api/v1")
+    app.include_router(library.router, prefix="/api/v1")
     app.include_router(learning.router, prefix="/api/v1")
     app.include_router(learning.management, prefix="/api/v1")
 
