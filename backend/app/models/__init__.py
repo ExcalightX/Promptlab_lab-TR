@@ -11,10 +11,13 @@ from app.models.tables import (
     KullaniciRozeti,
     Modul,
     Prompt,
+    PromptModerasyonu,
+    PromptSikayeti,
     Rol,
     Rozet,
     SifreSifirlamaJetonu,
     YenilemeJetonu,
+    YzIstegi,
 )
 
 __all__ = [
@@ -30,8 +33,11 @@ __all__ = [
     "KullaniciRozeti",
     "Modul",
     "Prompt",
+    "PromptModerasyonu",
+    "PromptSikayeti",
     "Rol",
     "Rozet",
     "SifreSifirlamaJetonu",
     "YenilemeJetonu",
+    "YzIstegi",
 ]

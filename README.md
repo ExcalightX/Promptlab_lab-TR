@@ -150,3 +150,31 @@ Proje 14 haftalık takvimde, iteratif (çevik) yaklaşımla yürütülmektedir. 
 ## Durum
 
 Proje geliştirme süreci başlatılmıştır (2. Aşama); **Faz 1 (temel altyapı)**, **Faz 2 (veritabanı şeması, migration ve seed)**, **Faz 3 (kimlik doğrulama, yetkilendirme, KVKK kayıt ve ekranları)** ve **Faz 4 (tasarım sistemi ve erişilebilirlik altyapısı)** tamamlanmıştır. KVKK metin taslakları (`docs/kvkk/`) henüz açık iştir. Lighthouse, NVDA, %200 büyütme ve 360 px elle kontrolleri [`docs/erisilebilirlik-kontrol-listesi.md`](docs/erisilebilirlik-kontrol-listesi.md) içinde doldurulacaktır. Proje tamamlanmış değildir; çalışmalar düzenli olarak bu depoya aktarılmaktadır.
+
+### Alıştırma değerlendirmesi
+
+`GET /api/v1/alistirmalar/{id}/deneme-hakki` kalan hakkı gösterir.
+`POST /api/v1/alistirmalar/{id}/denemeler` 2000 karaktere kadar prompt
+alır. `PUT /api/v1/denemeler/{id}/itiraz` deneme sahibinin itirazını kaydeder.
+Geliştirmede `AI_PROVIDER=demo` örnek sonuç gösterir. Gerçek değerlendirme
+için sunucuda `AI_PROVIDER=openai`, `AI_API_KEY` ve gerekirse
+`AI_MODEL` / `AI_FALLBACK_MODEL` ayarlayın. [Ayrıntılar](docs/faz6-yz-geribildirim.md)
+
+### Prompt kütüphanesi
+
+`/kutuphane` arama, kategori filtresi, tek tıkla kopyalama ve paylaşım
+akışlarını sunar. API uçları `/api/v1/kutuphane` altındadır. Yayımlanmış
+içerik misafir erişimine açıktır. Moderasyon yönetici rolü gerektirir.
+[Ayrıntılar](docs/faz7-prompt-kutuphanesi.md)
+
+### Panolar ve hesap hakları
+
+Girişten sonra **Panom**, öğrenci ilerlemesini ve rozetleri, eğitmen
+toplu raporunu veya yönetici kullanım ve hesap yönetimini açar. Profildeki
+**Verilerim ve hesabım** sayfasından veriler JSON olarak indirilebilir,
+hesap bilgileri düzeltilebilir ve silme isteği verilebilir.
+
+API uçları `/api/v1/panolar`, `/api/v1/dersler/{id}/ilerleme`,
+`/api/v1/me/veriler`, `PATCH /api/v1/me` ve
+`POST /api/v1/me/silme-talebi` altındadır. Silme görevi uygulama ile
+birlikte çalışır. [Ayrıntılar](docs/faz8-panolar-kvkk.md)

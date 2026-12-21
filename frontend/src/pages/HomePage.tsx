@@ -1,14 +1,18 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { usePageTitle } from "../hooks/usePageTitle";
 
 export function HomePage() {
   const { status } = useAuth();
+  const { state } = useLocation();
   usePageTitle("promptlab_TR");
 
   return (
     <>
       <h1 className="text-3xl text-primary-700">promptlab_TR</h1>
+      {typeof state?.accountDeletion === "string" && (
+        <p role="status">Hesap silme talebiniz kaydedildi. Planlanan işlem zamanı {state.accountDeletion}.</p>
+      )}
       <p>Türkçe Yapay Zekâ Okuryazarlığı ve Prompt Eğitim Platformu</p>
       <p className="text-neutral-700">Proje geliştirme aşamasındadır.</p>
       {status === "authenticated" ? (

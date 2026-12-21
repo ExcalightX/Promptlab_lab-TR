@@ -27,6 +27,7 @@ const responses: Record<string, unknown> = {
     gorsel_alternatif_metni: imageAlt,
     alistirmalar: [exerciseSummary],
   },
+  "/alistirmalar/3/deneme-hakki": { kalan_hak: 5, yenilenme_zamani: "2026-12-23T00:00:00Z" },
   "/alistirmalar/3": {
     ...exerciseSummary,
     ders_id: 2,
@@ -85,6 +86,35 @@ describe("Öğrenme ekranları", () => {
     renderApp(<App />, { route: "/dersler/99" });
     expect(await screen.findByRole("alert")).toHaveTextContent("İçerik bulunamadı.");
     expect(screen.getByRole("link", { name: "Tüm modüller" })).toBeInTheDocument();
+  });
+
+  it("prompt gönderir, gerekçeli sonucu gösterir ve itirazı kaydeder", async () => {
+    mockLearningFetch();
+    const fallback = vi.mocked(fetch).getMockImplementation();
+    vi.mocked(fetch).mockImplementation(async (input, init) => {
+      const url = String(input);
+      if (url.endsWith("/alistirmalar/3/denemeler")) {
+        expect(JSON.parse(String(init?.body))).toEqual({ prompt: "Bir örnek görev yaz." });
+        return jsonResponse({
+          deneme_id: 9, puan: 80, kalan_hak: 4, ornek_sonuc: false,
+          yenilenme_zamani: "2026-12-23T00:00:00Z",
+          olcutler: [{ anahtar: "gorev", gerekce: "Görev açık." }],
+        }, 201);
+      }
+      if (url.endsWith("/denemeler/9/itiraz")) {
+        return new Response(null, { status: 204 });
+      }
+      return fallback!(input, init);
+    });
+    renderApp(<App />, { route: "/alistirmalar/3" });
+    fireEvent.change(await screen.findByLabelText("Promptunuz"), {
+      target: { value: "Bir örnek görev yaz." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Gönder ve değerlendir" }));
+    expect(await screen.findByText("Görev açık.")).toBeInTheDocument();
+    expect(screen.getByText(/YZ tarafından üretildi/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "İtiraz et" }));
+    expect(await screen.findByText("İtirazınız kaydedildi.")).toBeInTheDocument();
   });
 
   it.each([
