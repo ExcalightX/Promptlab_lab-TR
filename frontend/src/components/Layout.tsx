@@ -54,6 +54,9 @@ export function Layout() {
             <NavLink to="/" className={NAV_LINK_CLASS} onClick={closeMenu}>
               Ana sayfa
             </NavLink>
+            <NavLink to="/kutuphane" className={NAV_LINK_CLASS} onClick={closeMenu}>
+              Kütüphane
+            </NavLink>
             {status === "authenticated" ? (
               <>
                 <NavLink to="/moduller" className={NAV_LINK_CLASS} onClick={closeMenu}>

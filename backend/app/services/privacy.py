@@ -11,9 +11,13 @@ _PHONE = re.compile(
 _ID = re.compile(r"(?<!\d)\d(?:[\s-]*\d){10}(?!\d)")
 
 
-def mask_personal_data(value: str) -> str:
+def normalize_text(value: str) -> str:
     text = unicodedata.normalize("NFKC", value)
-    text = "".join(character for character in text if unicodedata.category(character) != "Cf")
+    return "".join(character for character in text if unicodedata.category(character) != "Cf")
+
+
+def mask_personal_data(value: str) -> str:
+    text = normalize_text(value)
     for pattern, replacement in (
         (_EMAIL, "[E-POSTA]"),
         (_IBAN, "[IBAN]"),
