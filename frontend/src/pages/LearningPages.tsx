@@ -4,6 +4,8 @@ import { learningApi, levels, type Level } from "../api/learning";
 import { LiveError } from "../components/LiveError";
 import { useLearningContent } from "../hooks/useLearningContent";
 import { usePageTitle } from "../hooks/usePageTitle";
+import { useAuth } from "../auth/AuthContext";
+import { ExerciseEvaluation } from "./ExerciseEvaluation";
 
 const linkClass = "text-primary-700 underline underline-offset-2";
 const imagePath = /^\/ders-gorselleri\/[a-z0-9_-]+\.(png|webp|jpe?g)$/;
@@ -124,6 +126,7 @@ export function LessonPage() {
 export function ExercisePage() {
   const { id = "" } = useParams();
   const { data, error } = useLearningContent(learningApi.exercise, id);
+  const { user } = useAuth();
   usePageTitle("Alıştırma");
   return (
     <>
@@ -147,6 +150,9 @@ export function ExercisePage() {
               </li>
             ))}
           </ul>
+          {data.kriterler.length > 0 && (user?.rol === "Öğrenci" || user?.rol === "Eğitmen") && (
+            <ExerciseEvaluation key={id} id={id} criteria={data.kriterler} />
+          )}
         </>
       )}
     </>

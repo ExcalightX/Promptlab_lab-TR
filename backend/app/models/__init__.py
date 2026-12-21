@@ -15,6 +15,7 @@ from app.models.tables import (
     Rozet,
     SifreSifirlamaJetonu,
     YenilemeJetonu,
+    YzIstegi,
 )
 
 __all__ = [
@@ -34,4 +35,5 @@ __all__ = [
     "Rozet",
     "SifreSifirlamaJetonu",
     "YenilemeJetonu",
+    "YzIstegi",
 ]

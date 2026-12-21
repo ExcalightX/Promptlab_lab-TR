@@ -48,12 +48,12 @@ Sorumlu: **GVU** Göktuğ Vefa Uysal · **EU** Emre Umar · **ND** Nabi Doğan. 
 Fazın ekip incelemesi ve CI durumu GitHub PR’ından takip edilir.
 
 ## Faz 6 – Yapay zekâ geri bildirim servisi  *(G6: H7–H10)*
-- [ ] GVU: `AIProvider` soyutlaması + sahte sağlayıcı (test) + gerçek sağlayıcı (ortam değişkeniyle)
-- [ ] GVU: **Kişisel veri maskeleme** (T.C. kimlik, telefon, e-posta, IBAN) – göndermeden önce zorunlu
-- [ ] GVU: Hız sınırı (10/dk) + günlük deneme sınırı; zaman aşımı/yeniden deneme
-- [ ] GVU: Çıktı doğrulama (0–100 puan + ölçüt gerekçeleri), "itiraz et" ucu
-- [ ] EU: Prompt giriş ve geri bildirim ekranı ("YZ tarafından üretildi" uyarısı)
-- [ ] ND: Maskeleme ve prompt-injection testleri; yedek servis geçiş denemesi
+- [x] GVU: `AIProvider` soyutlaması + sahte sağlayıcı (test) + gerçek sağlayıcı (ortam değişkeniyle)
+- [x] GVU: **Kişisel veri maskeleme** (T.C. kimlik, telefon, e-posta, IBAN) – göndermeden önce zorunlu
+- [x] GVU: Hız sınırı (10/dk) + günlük deneme sınırı; zaman aşımı/yeniden deneme
+- [x] GVU: Çıktı doğrulama (0–100 puan + ölçüt gerekçeleri), "itiraz et" ucu
+- [x] EU: Prompt giriş ve geri bildirim ekranı ("YZ tarafından üretildi" uyarısı)
+- [x] ND: Maskeleme ve prompt-injection testleri; yedek servis geçiş denemesi
 
 ## Faz 7 – Prompt kütüphanesi ve topluluk  *(G7: H9–H11)*
 - [ ] ND: Paylaşma, arama, kategori filtresi, puanlama (kullanıcı başına 1 oy), kopyalama – API

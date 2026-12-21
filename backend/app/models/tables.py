@@ -189,9 +189,23 @@ class Deneme(Base):
     yz_yaniti: Mapped[str | None] = mapped_column(Text)
     skor: Mapped[int | None] = mapped_column(SmallInteger)
     geri_bildirim: Mapped[str | None] = mapped_column(Text)
+    ornek_sonuc: Mapped[bool] = mapped_column(Boolean, server_default=false(), default=False)
+    itiraz_zamani: Mapped[datetime | None] = mapped_column(DateTime(timezone=False))
     deneme_tarihi: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=False), server_default=UTC_NOW
     )
+
+
+class YzIstegi(Base):
+    __tablename__ = "yz_istekleri"
+    __table_args__ = (Index("ix_yz_istekleri_kullanici_zaman", "kullanici_id", "zaman"),)
+
+    istek_id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    kullanici_id: Mapped[int] = mapped_column(
+        ForeignKey("kullanicilar.kullanici_id", ondelete="CASCADE")
+    )
+    zaman: Mapped[datetime] = mapped_column(DateTime(timezone=False))
+    belirtec_sayisi: Mapped[int | None] = mapped_column(Integer)
 
 
 class Ilerleme(Base):

@@ -150,3 +150,12 @@ Proje 14 haftalık takvimde, iteratif (çevik) yaklaşımla yürütülmektedir. 
 ## Durum
 
 Proje geliştirme süreci başlatılmıştır (2. Aşama); **Faz 1 (temel altyapı)**, **Faz 2 (veritabanı şeması, migration ve seed)**, **Faz 3 (kimlik doğrulama, yetkilendirme, KVKK kayıt ve ekranları)** ve **Faz 4 (tasarım sistemi ve erişilebilirlik altyapısı)** tamamlanmıştır. KVKK metin taslakları (`docs/kvkk/`) henüz açık iştir. Lighthouse, NVDA, %200 büyütme ve 360 px elle kontrolleri [`docs/erisilebilirlik-kontrol-listesi.md`](docs/erisilebilirlik-kontrol-listesi.md) içinde doldurulacaktır. Proje tamamlanmış değildir; çalışmalar düzenli olarak bu depoya aktarılmaktadır.
+
+### Alıştırma değerlendirmesi
+
+`GET /api/v1/alistirmalar/{id}/deneme-hakki` kalan hakkı gösterir.
+`POST /api/v1/alistirmalar/{id}/denemeler` 2000 karaktere kadar prompt
+alır. `PUT /api/v1/denemeler/{id}/itiraz` deneme sahibinin itirazını kaydeder.
+Geliştirmede `AI_PROVIDER=demo` örnek sonuç gösterir. Gerçek değerlendirme
+için sunucuda `AI_PROVIDER=openai`, `AI_API_KEY` ve gerekirse
+`AI_MODEL` / `AI_FALLBACK_MODEL` ayarlayın. [Ayrıntılar](docs/faz6-yz-geribildirim.md)

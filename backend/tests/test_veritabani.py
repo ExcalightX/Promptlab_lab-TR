@@ -53,6 +53,7 @@ TABLES = (
     "yenileme_jetonlari",
     "sifre_sifirlama_jetonlari",
     "icerik_degisiklikleri",
+    "yz_istekleri",
 )
 TRUNCATE_SQL = text(
     "TRUNCATE TABLE "
@@ -104,6 +105,12 @@ EXPECTED_COLUMNS: dict[str, dict[str, tuple[bool, str, int | None]]] = {
         "sure_dk": (True, "smallint", None),
         "sira_no": (False, "smallint", None),
     },
+    "yz_istekleri": {
+        "istek_id": (False, "bigint", None),
+        "kullanici_id": (False, "integer", None),
+        "zaman": (False, "timestamp without time zone", None),
+        "belirtec_sayisi": (True, "integer", None),
+    },
     "icerik_degisiklikleri": {
         "degisiklik_id": (False, "bigint", None),
         "kullanici_id": (True, "integer", None),
@@ -128,6 +135,8 @@ EXPECTED_COLUMNS: dict[str, dict[str, tuple[bool, str, int | None]]] = {
         "yz_yaniti": (True, "text", None),
         "skor": (True, "smallint", None),
         "geri_bildirim": (True, "text", None),
+        "ornek_sonuc": (False, "boolean", None),
+        "itiraz_zamani": (True, "timestamp without time zone", None),
         "deneme_tarihi": (True, "timestamp without time zone", None),
     },
     "ilerlemeler": {
@@ -186,6 +195,7 @@ EXPECTED_COLUMNS: dict[str, dict[str, tuple[bool, str, int | None]]] = {
 }
 
 EXPECTED_DELETE: dict[tuple[str, str], tuple[str, str, str]] = {
+    ("yz_istekleri", "kullanici_id"): ("kullanicilar", "kullanici_id", "CASCADE"),
     ("icerik_degisiklikleri", "kullanici_id"): ("kullanicilar", "kullanici_id", "SET NULL"),
     ("kullanicilar", "rol_id"): ("roller", "rol_id", "RESTRICT"),
     ("dersler", "modul_id"): ("moduller", "modul_id", "CASCADE"),
@@ -209,6 +219,7 @@ EXPECTED_DELETE: dict[tuple[str, str], tuple[str, str, str]] = {
 }
 
 REQUIRED_INDEXES: dict[str, set[str]] = {
+    "yz_istekleri": {"ix_yz_istekleri_kullanici_zaman"},
     "icerik_degisiklikleri": {"ix_icerik_degisiklikleri_kullanici_id"},
     "kullanicilar": {"ix_kullanicilar_rol_id"},
     "moduller": {"ix_moduller_yayinda_mi"},

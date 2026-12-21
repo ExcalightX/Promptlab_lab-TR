@@ -5,11 +5,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import admin_test, auth, health, learning, me
+from app.api.v1 import admin_test, auth, evaluation, health, learning, me
 from app.core.config import Settings
 from app.core.security import utc_now
 from app.core.security_headers import SecurityHeadersMiddleware
 from app.db.session import create_engine_from_settings, create_session_factory
+from app.services.ai_provider import providers_for
 from app.services.mail import mail_sender_for_env
 
 logger = logging.getLogger("promptlab")
@@ -37,6 +38,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.state.clock = utc_now
+    app.state.ai_providers = providers_for(settings)
     app.state.mail_sender = mail_sender_for_env(settings.app_env)
     app.state.engine = None
     app.state.session_factory = None
@@ -57,6 +59,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router, prefix="/api/v1")
     app.include_router(auth.router, prefix="/api/v1")
     app.include_router(me.router, prefix="/api/v1")
+    app.include_router(evaluation.router, prefix="/api/v1")
     app.include_router(learning.router, prefix="/api/v1")
     app.include_router(learning.management, prefix="/api/v1")
 
