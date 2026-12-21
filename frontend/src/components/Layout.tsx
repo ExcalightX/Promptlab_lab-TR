@@ -62,6 +62,9 @@ export function Layout() {
                 <NavLink to="/moduller" className={NAV_LINK_CLASS} onClick={closeMenu}>
                   Modüller
                 </NavLink>
+                <NavLink to="/panom" className={NAV_LINK_CLASS} onClick={closeMenu}>
+                  Panom
+                </NavLink>
                 <NavLink to="/me" className={NAV_LINK_CLASS} onClick={closeMenu}>
                   Profilim
                 </NavLink>

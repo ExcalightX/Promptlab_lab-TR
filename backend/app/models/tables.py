@@ -42,7 +42,10 @@ class Rol(Base):
 
 class Kullanici(Base):
     __tablename__ = "kullanicilar"
-    __table_args__ = (Index("ix_kullanicilar_rol_id", "rol_id"),)
+    __table_args__ = (
+        Index("ix_kullanicilar_rol_id", "rol_id"),
+        Index("ix_kullanicilar_silme_zamani", "silme_zamani"),
+    )
 
     kullanici_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     rol_id: Mapped[int | None] = mapped_column(
@@ -63,6 +66,7 @@ class Kullanici(Base):
         Integer, nullable=False, server_default=text("0"), default=0
     )
     kilit_bitis: Mapped[datetime | None] = mapped_column(DateTime(timezone=False))
+    silme_zamani: Mapped[datetime | None] = mapped_column(DateTime(timezone=False))
     kvkk_metin_surumu: Mapped[str] = mapped_column(
         String(20), nullable=False, server_default=text("'v1'"), default="v1"
     )

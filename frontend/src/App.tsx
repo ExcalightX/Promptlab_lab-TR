@@ -1,6 +1,8 @@
 import { Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { AccountRightsPage } from "./pages/AccountRightsPage";
+import { DashboardPage, InstructorDashboardPage } from "./pages/DashboardPages";
 import { HomePage } from "./pages/HomePage";
 import { ExercisePage, LessonPage, ModulePage, ModulesPage } from "./pages/LearningPages";
 import {
@@ -22,6 +24,9 @@ export default function App() {
         <Route path="/kutuphane/paylas" element={<ProtectedRoute><SharePromptPage /></ProtectedRoute>} />
         <Route path="/kutuphane/paylasimlarim" element={<ProtectedRoute><OwnedPromptsPage /></ProtectedRoute>} />
         <Route path="/kutuphane/moderasyon" element={<ProtectedRoute><ModerationPage /></ProtectedRoute>} />
+        <Route path="/panom" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+        <Route path="/panom/egitmen" element={<ProtectedRoute><InstructorDashboardPage /></ProtectedRoute>} />
+        <Route path="/me/veriler" element={<ProtectedRoute><AccountRightsPage /></ProtectedRoute>} />
         <Route path="/kayit" element={<RegisterPage />} />
         <Route
           path="/moduller"

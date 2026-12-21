@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { fetchCurrentUser, loginUser, logoutUser, registerUser, restoreSession } from "../api/auth";
+import { clearAccessToken } from "../api/tokenStore";
 import type { LoginPayload, RegisterPayload, UserPublic } from "../api/types";
 
 type AuthStatus = "loading" | "authenticated" | "anonymous";
@@ -18,6 +19,7 @@ type AuthContextValue = {
   login: (payload: LoginPayload) => Promise<void>;
   register: (payload: RegisterPayload) => Promise<void>;
   logout: () => Promise<void>;
+  endSession: () => void;
   reloadUser: () => Promise<void>;
 };
 
@@ -58,11 +60,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await registerUser(payload);
   }, []);
 
-  const logout = useCallback(async () => {
-    await logoutUser();
+  const endSession = useCallback(() => {
+    clearAccessToken();
     setUser(null);
     setStatus("anonymous");
   }, []);
+
+  const logout = useCallback(async () => {
+    try {
+      await logoutUser();
+    } finally {
+      endSession();
+    }
+  }, [endSession]);
 
   const reloadUser = useCallback(async () => {
     const current = await fetchCurrentUser();
@@ -71,8 +81,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ status, user, login, register, logout, reloadUser }),
-    [status, user, login, register, logout, reloadUser],
+    () => ({ status, user, login, register, logout, endSession, reloadUser }),
+    [status, user, login, register, logout, endSession, reloadUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

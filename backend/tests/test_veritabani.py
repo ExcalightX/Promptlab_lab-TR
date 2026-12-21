@@ -87,6 +87,7 @@ EXPECTED_COLUMNS: dict[str, dict[str, tuple[bool, str, int | None]]] = {
         "kayit_tarihi": (True, "timestamp without time zone", None),
         "basarisiz_giris_sayisi": (False, "integer", None),
         "kilit_bitis": (True, "timestamp without time zone", None),
+        "silme_zamani": (True, "timestamp without time zone", None),
         "kvkk_metin_surumu": (False, "character varying", 20),
     },
     "moduller": {
@@ -248,7 +249,7 @@ REQUIRED_INDEXES: dict[str, set[str]] = {
     },
     "yz_istekleri": {"ix_yz_istekleri_kullanici_zaman"},
     "icerik_degisiklikleri": {"ix_icerik_degisiklikleri_kullanici_id"},
-    "kullanicilar": {"ix_kullanicilar_rol_id"},
+    "kullanicilar": {"ix_kullanicilar_rol_id", "ix_kullanicilar_silme_zamani"},
     "moduller": {"ix_moduller_yayinda_mi"},
     "dersler": {"ix_dersler_modul_id"},
     "alistirmalar": {"ix_alistirmalar_ders_id"},
