@@ -6,11 +6,12 @@ from pydantic import ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import Deneme, Kullanici, YzIstegi
+from app.models import Deneme, Rol, YzIstegi
 from app.schemas.evaluation import AttemptQuota, AttemptResult, Rubric
 from app.services.ai_provider import AIProvider, ProviderError, evaluate_prompt
-from app.services.learning import get_exercise
+from app.services.learning import get_exercise, get_lesson
 from app.services.privacy import mask_personal_data
+from app.services.progress import lock_account, update_lesson, update_score
 
 MINUTE_LIMIT = 10
 DAILY_LIMIT = 5
@@ -48,14 +49,7 @@ def submit(
     providers: tuple[AIProvider, ...],
     clock: Callable[[], datetime],
 ) -> AttemptResult:
-    user = session.scalar(
-        select(Kullanici)
-        .where(Kullanici.kullanici_id == user_id)
-        .execution_options(populate_existing=True)
-        .with_for_update()
-    )
-    if user is None or user.aktif_mi is False:
-        raise HTTPException(status_code=401, detail="Oturum gerekli.")
+    user = lock_account(session, user_id)
     exercise = get_exercise(session, exercise_id)
     try:
         rubric = Rubric(kriterler=exercise.kriterler)
@@ -121,6 +115,13 @@ def submit(
     )
     session.add(attempt)
     session.flush()
+    role = session.get(Rol, user.rol_id) if user.rol_id is not None else None
+    if role is not None and role.rol_adi == "Öğrenci" and not response.demo:
+        if exercise.ders_id is not None:
+            update_lesson(
+                session, user, get_lesson(session, exercise.ders_id, published=False), now
+            )
+        update_score(session, user)
     output = AttemptResult(
         **result.model_dump(),
         deneme_id=attempt.deneme_id,
