@@ -85,8 +85,8 @@ export function KvkkNotice({ showGuardian }: KvkkNoticeProps) {
           <p>
             Hesabınız açık olduğu sürece veriler eğitim hizmeti için saklanır. Hesabınızı
             sildiğinizde kişisel verileriniz 30 gün içinde silinir veya anonimleştirilir. Yedeklerde
-            kişisel veri bulunabilir; saklama süresi 7 gündür. Hesap silme ve veri indirme ekranları
-            sonraki geliştirme aşamasında açılacaktır.
+            kişisel veri bulunabilir; saklama süresi 7 gündür. Hesap silme ve veri indirme işlemlerine
+            profilinizdeki Verilerim ve hesabım sayfasından erişebilirsiniz.
           </p>
 
           <h3 className="mb-1 mt-4 text-base text-neutral-900">KVKK m. 11 kapsamındaki haklarınız</h3>

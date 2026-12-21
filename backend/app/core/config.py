@@ -24,6 +24,11 @@ class Settings(BaseSettings):
     kvkk_metin_surumu: str = Field(default="v1", min_length=1, max_length=20)
     frontend_base_url: str = "http://localhost:5173"
 
+    ai_provider: Literal["disabled", "demo", "openai"] = "disabled"
+    ai_api_key: SecretStr | None = Field(default=None, repr=False)
+    ai_model: str = Field(default="gpt-4.1-mini", min_length=1)
+    ai_fallback_model: str = ""
+
     @field_validator("secret_key")
     @classmethod
     def _reject_placeholder(cls, value: SecretStr) -> SecretStr:
