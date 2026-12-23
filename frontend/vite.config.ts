@@ -9,6 +9,7 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test-setup.ts"],
+    exclude: ["node_modules/**", "dist/**", "e2e/**"],
     env: {
       VITE_API_URL: "http://localhost:8000/api/v1",
     },
