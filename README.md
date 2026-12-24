@@ -178,3 +178,22 @@ API uçları `/api/v1/panolar`, `/api/v1/dersler/{id}/ilerleme`,
 `/api/v1/me/veriler`, `PATCH /api/v1/me` ve
 `POST /api/v1/me/silme-talebi` altındadır. Silme görevi uygulama ile
 birlikte çalışır. [Ayrıntılar](docs/faz8-panolar-kvkk.md)
+
+### Entegrasyon, güvenlik, erişilebilirlik ve performans testleri (Faz 9)
+
+Playwright uçtan uca ve gerçek tarayıcı WCAG 2.1 AA (`@axe-core/playwright`)
+testleri `frontend/e2e/` altındadır:
+
+```bash
+cd frontend
+npx playwright install chromium   # ilk kurulumda (veya PLAYWRIGHT_CHANNEL=chrome)
+npm run typecheck:e2e && npm run test:e2e
+```
+
+Arka yüz OWASP Top 10 ve performans hedefleri (`PF-01`…`PF-06`) testleri
+`backend/tests/test_owasp_security.py` ve `backend/tests/test_performance.py`
+dosyalarındadır. Raporlar:
+- [Faz 9 test raporu](docs/faz9-test-raporu.md)
+- [OWASP güvenlik denetimi, bağımlılık ve sır taraması](docs/faz9-owasp-guvenlik-denetimi.md)
+- [Performans ölçüm raporu (PF-01…PF-06)](docs/faz9-performans-raporu.md)
+- [Erişilebilirlik kontrol listesi (ER-01…ER-07)](docs/erisilebilirlik-kontrol-listesi.md)

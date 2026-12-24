@@ -68,10 +68,10 @@ Fazın ekip incelemesi ve CI durumu GitHub PR’ından takip edilir.
 - [x] ND: Veri indirme, hesap silme/anonimleştirme (FR-20), silme zamanlaması (30 gün) ve testleri
 
 ## Faz 9 – Entegrasyon, güvenlik ve erişilebilirlik testleri  *(G9: H11–H13)*
-- [ ] ND: Entegrasyon ve uçtan uca testler (Playwright), test raporu
-- [ ] ND: `pip-audit`, `npm audit`, OWASP kontrol listesi, sır taraması
-- [ ] EU: Lighthouse/axe, klavye ve ekran okuyucu (NVDA) taraması
-- [ ] GVU: Performans hedefleri (PF-01…PF-06) ölçümü ve düzeltmeler
+- [x] ND: Entegrasyon ve uçtan uca testler (Playwright), test raporu
+- [x] ND: `pip-audit`, `npm audit`, OWASP kontrol listesi, sır taraması
+- [x] EU: Lighthouse/axe, klavye ve ekran okuyucu (NVDA) taraması
+- [x] GVU: Performans hedefleri (PF-01…PF-06) ölçümü ve düzeltmeler
 
 ## Faz 10 – Kullanılabilirlik testi (pilot)  *(G10: H12–H13)*
 - [ ] ND: SUS anketi ve görev senaryoları, katılımcı bilgilendirme/rıza formu (anonim veri)
