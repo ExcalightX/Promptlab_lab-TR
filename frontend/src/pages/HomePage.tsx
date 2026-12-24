@@ -14,11 +14,17 @@ export function HomePage() {
         <p role="status">Hesap silme talebiniz kaydedildi. Planlanan işlem zamanı {state.accountDeletion}.</p>
       )}
       <p>Türkçe Yapay Zekâ Okuryazarlığı ve Prompt Eğitim Platformu</p>
-      <p className="text-neutral-700">Proje geliştirme aşamasındadır.</p>
+      <p className="text-neutral-700">
+        Kısa derslerle temel kavramları öğrenin, ilk prompt alıştırmanızı gönderip gerekçeli yapay
+        zekâ geri bildirimi alın ve topluluk kütüphanesini keşfedin.
+      </p>
       {status === "authenticated" ? (
         <p className="flex flex-wrap gap-4">
           <Link className="text-primary-700 underline" to="/moduller">
             Modüllere git
+          </Link>
+          <Link className="text-primary-700 underline" to="/panom">
+            Panoma git
           </Link>
           <Link className="text-primary-700 underline" to="/me">
             Profilime git
@@ -31,6 +37,9 @@ export function HomePage() {
           </Link>
           <Link className="text-primary-700 underline" to="/kayit">
             Kayıt ol
+          </Link>
+          <Link className="text-primary-700 underline" to="/kutuphane">
+            Prompt kütüphanesini incele
           </Link>
         </p>
       )}
