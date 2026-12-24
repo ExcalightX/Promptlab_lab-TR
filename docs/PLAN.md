@@ -79,10 +79,10 @@ Fazın ekip incelemesi ve CI durumu GitHub PR’ından takip edilir.
 - [x] GVU: Bulguların düzeltilmesi
 
 ## Faz 11 – Dağıtım, yedekleme ve belgeler  *(G11: H13–H14)*
-- [ ] GVU: Üretim yapılandırması (HTTPS, Nginx, güvenlik başlıkları, gizli anahtarlar sunucuda)
-- [ ] GVU: Günlük yedek (7 gün saklama) ve geri dönüş denemesi
-- [ ] ND: Kullanım kılavuzu, API belgesi, KVKK/etik belgeleri son hâli
-- [ ] EU: Üretim arayüz kontrolü
+- [x] GVU: Üretim yapılandırması (HTTPS, Nginx, güvenlik başlıkları, gizli anahtarlar sunucuda)
+- [x] GVU: Günlük yedek (7 gün saklama) ve geri dönüş denemesi
+- [x] ND: Kullanım kılavuzu, API belgesi, KVKK/etik belgeleri son hâli
+- [x] EU: Üretim arayüz kontrolü
 
 ## Faz 12 – Final sunumu ve teslim  *(G12: H14)*
 - [ ] Hepsi: Sunum, nihai rapor güncellemesi, depo temizliği (sır/kişisel veri taraması), etiket (`v1.0.0`)

@@ -209,3 +209,15 @@ dosyasındadır:
 - [Pilot görev senaryoları (`G-01`…`G-06`)](docs/pilot/gorev-senaryolari.md)
 - [Anonim katılımcı bilgilendirme ve onay formu](docs/pilot/katilimci-bilgilendirme-riza-formu.md)
 - [Pilot uygulama protokolü ve gözlem notları](docs/pilot/pilot-uygulama-ve-gozlem-notlari.md)
+
+### Üretim dağıtımı, yedekleme ve son hâl belgeler (Faz 11)
+
+Üretim kurulumu (`docker-compose.prod.yml`, `deploy/nginx/promptlab.conf`,
+`frontend/Dockerfile`, `.env.production.example`) ve günlük 7 gün saklamalı
+yedekleme/geri dönüş betikleri (`deploy/backup/`) hazırdır:
+
+- [Üretim dağıtım ve yedekleme kılavuzu](docs/dagitim-ve-yedekleme-kilavuzu.md)
+- [Kullanım kılavuzu](docs/kullanim-kilavuzu.md)
+- [REST API belgesi (`/api/v1`)](docs/api-belgesi.md)
+- [KVKK ve yapay zekâ etik belgeleri (son hâli)](docs/kvkk-ve-etik.md)
+- [Faz 11 üretim arayüz ve dağıtım kontrol raporu](docs/faz11-dagitim-ve-uretim-kontrol-raporu.md)
