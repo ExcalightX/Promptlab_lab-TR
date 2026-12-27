@@ -85,7 +85,7 @@ Fazın ekip incelemesi ve CI durumu GitHub PR’ından takip edilir.
 - [x] EU: Üretim arayüz kontrolü
 
 ## Faz 12 – Final sunumu ve teslim  *(G12: H14)*
-- [ ] Hepsi: Sunum, nihai rapor güncellemesi, depo temizliği (sır/kişisel veri taraması), etiket (`v1.0.0`)
+- [x] Hepsi: Sunum, nihai rapor güncellemesi, depo temizliği (sır/kişisel veri taraması), etiket (`v1.0.0`)
 
 ---
 ### Notlar

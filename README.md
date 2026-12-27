@@ -221,3 +221,9 @@ yedekleme/geri dönüş betikleri (`deploy/backup/`) hazırdır:
 - [REST API belgesi (`/api/v1`)](docs/api-belgesi.md)
 - [KVKK ve yapay zekâ etik belgeleri (son hâli)](docs/kvkk-ve-etik.md)
 - [Faz 11 üretim arayüz ve dağıtım kontrol raporu](docs/faz11-dagitim-ve-uretim-kontrol-raporu.md)
+
+### Final sunumu ve `v1.0.0` teslimi (Faz 12)
+
+- [Final sunumu ve canlı demo akışı](docs/final-sunum.md)
+- [Nihai teslim, depo temizliği ve `v1.0.0` sürüm raporu](docs/nihai-teslim-raporu.md)
+- [Değişiklik günlüğü (`CHANGELOG.md`)](CHANGELOG.md)
