@@ -197,3 +197,15 @@ dosyalarındadır. Raporlar:
 - [OWASP güvenlik denetimi, bağımlılık ve sır taraması](docs/faz9-owasp-guvenlik-denetimi.md)
 - [Performans ölçüm raporu (PF-01…PF-06)](docs/faz9-performans-raporu.md)
 - [Erişilebilirlik kontrol listesi (ER-01…ER-07)](docs/erisilebilirlik-kontrol-listesi.md)
+
+### Kullanılabilirlik testi ve pilot hazırlığı (Faz 10)
+
+Anonim pilot çalışma belgeleri `docs/pilot/` altında, kullanılabilirlik
+(`KB-01`…`KB-06`) doğrulama testleri `frontend/e2e/usability-kb.spec.ts`
+dosyasındadır:
+
+- [Faz 10 kullanılabilirlik raporu](docs/faz10-kullanilabilirlik-raporu.md)
+- [SUS anketi](docs/pilot/sus-anketi.md)
+- [Pilot görev senaryoları (`G-01`…`G-06`)](docs/pilot/gorev-senaryolari.md)
+- [Anonim katılımcı bilgilendirme ve onay formu](docs/pilot/katilimci-bilgilendirme-riza-formu.md)
+- [Pilot uygulama protokolü ve gözlem notları](docs/pilot/pilot-uygulama-ve-gozlem-notlari.md)

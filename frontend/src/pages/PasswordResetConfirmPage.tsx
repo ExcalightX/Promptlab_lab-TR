@@ -69,7 +69,10 @@ export function PasswordResetConfirmPage() {
           {submitting ? "Kaydediliyor…" : "Şifreyi güncelle"}
         </Button>
       </form>
-      <p>
+      <p className="flex flex-wrap gap-4">
+        <Link className="text-primary-700 underline" to="/sifre-sifirlama-istek">
+          Yeni sıfırlama bağlantısı iste
+        </Link>
         <Link className="text-primary-700 underline" to="/giris">
           Giriş sayfasına dön
         </Link>

@@ -74,9 +74,9 @@ Fazın ekip incelemesi ve CI durumu GitHub PR’ından takip edilir.
 - [x] GVU: Performans hedefleri (PF-01…PF-06) ölçümü ve düzeltmeler
 
 ## Faz 10 – Kullanılabilirlik testi (pilot)  *(G10: H12–H13)*
-- [ ] ND: SUS anketi ve görev senaryoları, katılımcı bilgilendirme/rıza formu (anonim veri)
-- [ ] EU: Pilot uygulaması ve gözlem notları
-- [ ] GVU: Bulguların düzeltilmesi
+- [x] ND: SUS anketi ve görev senaryoları, katılımcı bilgilendirme/rıza formu (anonim veri)
+- [x] EU: Pilot uygulaması ve gözlem notları
+- [x] GVU: Bulguların düzeltilmesi
 
 ## Faz 11 – Dağıtım, yedekleme ve belgeler  *(G11: H13–H14)*
 - [ ] GVU: Üretim yapılandırması (HTTPS, Nginx, güvenlik başlıkları, gizli anahtarlar sunucuda)

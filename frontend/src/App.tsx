@@ -9,6 +9,7 @@ import {
   LibraryDetailPage, LibraryPage, ModerationPage, OwnedPromptsPage, SharePromptPage,
 } from "./pages/LibraryPages";
 import { LoginPage } from "./pages/LoginPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 import { PasswordResetConfirmPage } from "./pages/PasswordResetConfirmPage";
 import { PasswordResetRequestPage } from "./pages/PasswordResetRequestPage";
 import { ProfilePage } from "./pages/ProfilePage";
@@ -71,6 +72,7 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );
