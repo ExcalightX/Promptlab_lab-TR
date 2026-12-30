@@ -34,3 +34,24 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Laboratuvar tezgâhı görünümü: tüm sayfalar */
+@layer base {
+  body { background: #f3f2fa radial-gradient(#d9d6ee 1px, transparent 1px) 0 0 / 22px 22px; }
+  main h1 { @apply mb-4 text-3xl font-extrabold tracking-tight text-primary-900; }
+  main h2 { @apply mb-3 text-xl font-bold text-primary-800; }
+  main h3 { @apply mb-2 text-lg font-semibold text-primary-800; }
+  main p, main ul, main ol { @apply mb-4; }
+  main a { @apply font-medium text-primary-700 underline underline-offset-4; }
+  main :is(section, article, form) { @apply mb-6 rounded-lg border border-primary-200 bg-white p-5 shadow-sm; }
+  main :is(section, article, form) :is(section, form) { @apply border-0 p-0 shadow-none; }
+  main li { @apply mb-2; }
+  main :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { @apply max-w-full rounded-md border border-neutral-600 bg-white px-3 py-2; }
+  main textarea { @apply w-full; }
+}
+
+@layer components {
+  .ust-bar :focus-visible { outline-color: #fff; }
+  main a.eylem { @apply inline-flex min-h-11 items-center rounded-md border border-primary-700 bg-white px-4 py-2 text-primary-800 no-underline hover:bg-primary-50; }
+  main a.eylem-ana { @apply border-primary-600 bg-primary-600 text-white hover:bg-primary-700; }
+}

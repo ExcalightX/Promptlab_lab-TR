@@ -4,7 +4,7 @@ import { useAuth } from "../auth/AuthContext";
 import { RouteAnnouncer } from "./RouteAnnouncer";
 
 const NAV_LINK_CLASS =
-  "rounded-md px-2 py-2 text-primary-700 underline-offset-2 hover:underline aria-[current=page]:font-semibold";
+  "rounded-md px-3 py-2 text-primary-100 hover:bg-primary-800 hover:text-white aria-[current=page]:bg-white aria-[current=page]:font-semibold aria-[current=page]:text-primary-900";
 
 export function Layout() {
   const { status, logout } = useAuth();
@@ -26,7 +26,7 @@ export function Layout() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-neutral-900">
+    <div className="flex min-h-screen flex-col text-neutral-900">
       <a
         className="absolute left-3 top-[-3.5rem] z-50 rounded-md bg-primary-600 px-3 py-2 text-white focus:top-3 focus-visible:top-3"
         href="#icerik"
@@ -34,12 +34,12 @@ export function Layout() {
         İçeriğe geç
       </a>
       <RouteAnnouncer />
-      <header className="border-b border-neutral-600">
+      <header className="ust-bar bg-primary-950">
         <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <p className="m-0 text-lg font-bold text-primary-700">promptlab_TR</p>
+          <p className="m-0 text-lg font-bold text-white">promptlab_TR</p>
           <button
             type="button"
-            className="inline-flex min-h-11 items-center rounded-md border border-primary-700 px-3 py-2 text-primary-800 md:hidden"
+            className="inline-flex min-h-11 items-center rounded-md border border-primary-200 px-3 py-2 text-white md:hidden"
             aria-expanded={menuOpen}
             aria-controls={menuId}
             onClick={() => setMenuOpen((open) => !open)}
@@ -70,7 +70,7 @@ export function Layout() {
                 </NavLink>
                 <button
                   type="button"
-                  className="rounded-md px-2 py-2 text-left text-primary-700 underline"
+                  className="rounded-md px-3 py-2 text-left text-primary-100 underline hover:bg-primary-800"
                   onClick={() => {
                     closeMenu();
                     void logout();
@@ -95,7 +95,7 @@ export function Layout() {
       <main id="icerik" className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
         <Outlet />
       </main>
-      <footer className="border-t border-neutral-600">
+      <footer className="border-t border-primary-200 bg-white">
         <div className="mx-auto w-full max-w-5xl px-4 py-4 text-sm text-neutral-700">
           <p className="m-0">
             promptlab_TR · Türkçe yapay zekâ okuryazarlığı eğitim platformu. Kişisel veriler KVKK
