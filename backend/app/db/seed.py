@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db.learning_seed import seed_learning
+from app.db.meslek_seed import seed_professions
 from app.db.session import session_scope
 from app.models import Kategori, Rol, Rozet
 
@@ -51,6 +52,7 @@ def main() -> None:
     with session_scope() as session:
         seed(session)
         seed_learning(session)
+        seed_professions(session)
     logger.info("Örnek rol, kategori, rozet ve öğrenme içerikleri hazır.")
 
 

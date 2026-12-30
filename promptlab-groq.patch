@@ -1,0 +1,78 @@
+diff --git a/.env.example b/.env.example
+index 3047341..8844a6c 100644
+--- a/.env.example
++++ b/.env.example
+@@ -26,7 +26,7 @@ KVKK_METIN_SURUMU=v1
+ # Geliştirmede şifre sıfırlama bağlantısının ön yüz kök adresi
+ FRONTEND_BASE_URL=http://localhost:5173
+ 
+-# YZ değerlendirme: disabled / demo (geliştirme) / openai
++# YZ değerlendirme: disabled / demo (geliştirme) / openai / groq
+ AI_PROVIDER=disabled
+ AI_API_KEY=
+ AI_MODEL=gpt-4.1-mini
+diff --git a/backend/app/core/config.py b/backend/app/core/config.py
+index fae8a80..18d4103 100644
+--- a/backend/app/core/config.py
++++ b/backend/app/core/config.py
+@@ -24,7 +24,7 @@ class Settings(BaseSettings):
+     kvkk_metin_surumu: str = Field(default="v1", min_length=1, max_length=20)
+     frontend_base_url: str = "http://localhost:5173"
+ 
+-    ai_provider: Literal["disabled", "demo", "openai"] = "disabled"
++    ai_provider: Literal["disabled", "demo", "openai", "groq"] = "disabled"
+     ai_api_key: SecretStr | None = Field(default=None, repr=False)
+     ai_model: str = Field(default="gpt-4.1-mini", min_length=1)
+     ai_fallback_model: str = ""
+diff --git a/backend/app/services/ai_provider.py b/backend/app/services/ai_provider.py
+index bd6c3d5..54dbfb2 100644
+--- a/backend/app/services/ai_provider.py
++++ b/backend/app/services/ai_provider.py
+@@ -65,13 +65,15 @@ class DemoProvider:
+ class OpenAIProvider:
+     api_key: str = field(repr=False)
+     model: str
++    host: str = "api.openai.com"
++    path: str = "/v1/chat/completions"
+ 
+     def evaluate(self, data: str) -> ProviderResponse:
+-        connection = HTTPSConnection("api.openai.com", timeout=PROVIDER_TIMEOUT)
++        connection = HTTPSConnection(self.host, timeout=PROVIDER_TIMEOUT)
+         try:
+             connection.request(
+                 "POST",
+-                "/v1/chat/completions",
++                self.path,
+                 body=json.dumps(
+                     {
+                         "model": self.model,
+@@ -81,12 +83,13 @@ class OpenAIProvider:
+                         ],
+                         "response_format": {"type": "json_object"},
+                         "max_completion_tokens": 1500,
+-                        "store": False,
++                        **({"store": False} if self.host == "api.openai.com" else {}),
+                     }
+                 ).encode(),
+                 headers={
+                     "Authorization": "Bearer " + self.api_key,
+                     "Content-Type": "application/json",
++                    "User-Agent": "promptlab-TR",
+                 },
+             )
+             response = connection.getresponse()
+@@ -124,6 +127,14 @@ def providers_for(settings: Settings) -> tuple[AIProvider, ...]:
+                 OpenAIProvider(key, settings.ai_model),
+                 OpenAIProvider(key, settings.ai_fallback_model or settings.ai_model),
+             )
++    if settings.ai_provider == "groq" and settings.ai_api_key:
++        key = settings.ai_api_key.get_secret_value()
++        if key:
++            models = (settings.ai_model, settings.ai_fallback_model or settings.ai_model)
++            return tuple(
++                OpenAIProvider(key, model, "api.groq.com", "/openai/v1/chat/completions")
++                for model in models
++            )
+     return ()
+ 
+ 

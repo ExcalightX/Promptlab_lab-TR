@@ -65,13 +65,15 @@ class DemoProvider:
 class OpenAIProvider:
     api_key: str = field(repr=False)
     model: str
+    host: str = "api.openai.com"
+    path: str = "/v1/chat/completions"
 
     def evaluate(self, data: str) -> ProviderResponse:
-        connection = HTTPSConnection("api.openai.com", timeout=PROVIDER_TIMEOUT)
+        connection = HTTPSConnection(self.host, timeout=PROVIDER_TIMEOUT)
         try:
             connection.request(
                 "POST",
-                "/v1/chat/completions",
+                self.path,
                 body=json.dumps(
                     {
                         "model": self.model,
@@ -81,12 +83,13 @@ class OpenAIProvider:
                         ],
                         "response_format": {"type": "json_object"},
                         "max_completion_tokens": 1500,
-                        "store": False,
+                        **({"store": False} if self.host == "api.openai.com" else {}),
                     }
                 ).encode(),
                 headers={
                     "Authorization": "Bearer " + self.api_key,
                     "Content-Type": "application/json",
+                    "User-Agent": "promptlab-TR",
                 },
             )
             response = connection.getresponse()
@@ -123,6 +126,14 @@ def providers_for(settings: Settings) -> tuple[AIProvider, ...]:
             return (
                 OpenAIProvider(key, settings.ai_model),
                 OpenAIProvider(key, settings.ai_fallback_model or settings.ai_model),
+            )
+    if settings.ai_provider == "groq" and settings.ai_api_key:
+        key = settings.ai_api_key.get_secret_value()
+        if key:
+            models = (settings.ai_model, settings.ai_fallback_model or settings.ai_model)
+            return tuple(
+                OpenAIProvider(key, model, "api.groq.com", "/openai/v1/chat/completions")
+                for model in models
             )
     return ()
 
